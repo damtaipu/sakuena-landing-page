@@ -377,7 +377,7 @@ const stages=[
 function phaseAt(t){const c=t%20;return c<1.4?0:c<3?1:c<7?2:c<10?3:c<15?4:5;}
 function caption(p){if(p===lastPhase)return;lastPhase=p;visual.dataset.phase=String(p);document.getElementById('flowkicker').textContent=stages[p][1];document.getElementById('flowtitle').textContent=stages[p][2];document.getElementById('flowcopy').textContent=stages[p][3];}
 function sync(){toggle.textContent=paused?'▶ Reproduzir':'Ⅱ Pausar';toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Reproduzir animação':'Pausar animação');}
-function animate(now){frame=0;if(paused||!visible||document.hidden){last=0;return;}if(last)time+=Math.min((now-last)/1000,.08);last=now;caption(phaseAt(time));renderScene?.(time);frame=requestAnimationFrame(animate);}
+function animate(now){frame=0;if(paused||!visible||document.hidden){last=0;return;}if(last)time+=Math.min((now-last)/1000,.5);last=now;caption(phaseAt(time));renderScene?.(time);frame=requestAnimationFrame(animate);}
 function run(){if(!frame&&!paused&&visible&&!document.hidden)frame=requestAnimationFrame(animate);}
 function stop(){cancelAnimationFrame(frame);frame=0;last=0;}
 toggle.addEventListener('click',()=>{paused=!paused;sync();if(paused)stop();else run();});
@@ -432,7 +432,7 @@ for(let i=0;i<3;i++)box(2.65,.15,.12,palette.wood,0,1.19+i*.23,-.48,bench);
 const person=new T.Group();person.position.set(2.2,0,1.05);scene.add(person);
 const body=new T.Group();body.position.set(0,.9,0);person.add(body);
 const torso=mesh(new T.CapsuleGeometry(.3,.46,6,12),palette.shirt,body);torso.position.set(0,.55,0);torso.scale.z=.8;
-const headPivot=new T.Group();headPivot.position.set(0,1.21,.02);headPivot.scale.setScalar(1.3);body.add(headPivot);
+const headPivot=new T.Group();headPivot.position.set(0,1.21,.02);headPivot.scale.setScalar(1.4);body.add(headPivot);
 sphere(.32,palette.skin,0,0,0,headPivot);const hair=mesh(new T.SphereGeometry(.335,24,16,0,Math.PI*2,0,Math.PI*.49),0x45372f,headPivot);hair.position.set(0,.03,-.02);sphere(.065,palette.skin,0,-.045,.35,headPivot);
 sphere(.075,palette.skin,-.31,-.015,0,headPivot);sphere(.075,palette.skin,.31,-.015,0,headPivot);
 const faceCanvas=document.createElement('canvas');faceCanvas.width=256;faceCanvas.height=256;const fc=faceCanvas.getContext('2d'),faceTexture=new T.CanvasTexture(faceCanvas);
@@ -475,16 +475,16 @@ const c=t%20,p=phaseAt(t),wanted=p===2||p===3?'worried':p>=4?'happy':'neutral';i
 const desired=p>=2?1:0;cameraFocus=T.MathUtils.lerp(cameraFocus,desired,.025);
 const narrow=camera.aspect<1.25;
 widePosition.set(narrow?12:10,narrow?10:8.8,narrow?20:15);
-closePosition.set(narrow?6.6:6.2,narrow?5.6:4.8,narrow?12:10.2);
+closePosition.set(narrow?5:4.6,narrow?3.8:3.3,narrow?9:7.5);
 camera.position.lerpVectors(widePosition,closePosition,cameraFocus);
-lookPosition.set(2.0*cameraFocus,1.25+.3*cameraFocus,.7*cameraFocus);camera.lookAt(lookPosition);
+lookPosition.set(2.2*cameraFocus,1.25+.45*cameraFocus,1*cameraFocus);camera.lookAt(lookPosition);
 headPivot.rotation.y=T.MathUtils.lerp(headPivot.rotation.y,p>=2?.38:.15,.04);
 core.rotation.y=t*.45;core.rotation.z=Math.sin(t*.4)*.15;ring.rotation.set(t*.15,t*.2,.2);
 ai.scale.setScalar(p===1?1+Math.sin(t*3)*.07:.9);
 bill.visible=c>=.35&&c<3.4;if(bill.visible){const u=T.MathUtils.smoothstep(c,.35,3.1);bill.position.copy(pathBill.getPointAt(u));bill.rotation.set(-.1,Math.sin(t)*.2,Math.sin(t*1.6)*.06);bill.scale.setScalar(c<3?1:Math.max(.1,1-(c-3)*2));}
 delivery.visible=c>=9.5&&c<12;if(delivery.visible){delivery.position.copy(pathMessage.getPointAt(T.MathUtils.smoothstep(c,9.5,11)));delivery.rotation.y=Math.sin(t)*.1;}
 body.rotation.x=T.MathUtils.lerp(body.rotation.x,p===2||p===3?.13:p===5?-.04:0,.04);
-headPivot.rotation.x=T.MathUtils.lerp(headPivot.rotation.x,p===3?-.08:p===2?.2:.04,.05);
+headPivot.rotation.x=T.MathUtils.lerp(headPivot.rotation.x,p===3?-.12:p===2?-.1:-.04,.05);
 headPivot.rotation.z=Math.sin(t*.9)*(p===2?.06:.012);
 rightArm.rotation.x=T.MathUtils.lerp(rightArm.rotation.x,p===3?-1.25:p===2?-.25:0,.05);leftArm.rotation.z=T.MathUtils.lerp(leftArm.rotation.z,p===2?-.35:0,.05);phone.position.y=T.MathUtils.lerp(phone.position.y,p===3?1.03:.78,.05);
 walkers.forEach(w=>{w.g.position.x=w.x+Math.sin(t*.16+w.offset)*1.3;w.g.rotation.y=Math.cos(t*.16+w.offset)>0?Math.PI/2:-Math.PI/2;w.legs.forEach((leg,i)=>leg.rotation.x=Math.sin(t*2.4+w.offset+i*Math.PI)*.25);});
