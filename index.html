@@ -295,6 +295,45 @@ footer{background:#201a2c;color:#b8aac7}footer .brand{color:#f0eaf6}.footerrow p
 @media(max-width:760px){.hero{grid-template-columns:1fr}.story-stage{height:340px}.story-visual .flow-description{min-height:140px}.thought{width:160px;top:58px}.story-visual{max-width:600px}.story-timeline{gap:8px}.flow-top{letter-spacing:.8px}}
 @media(max-width:400px){.story-stage{height:300px}.thought{width:145px;font-size:11px;right:8px}.story-scene-label{font-size:8px}.story-notification{left:8px;right:8px;padding:9px}}
 @media(prefers-reduced-motion:reduce){.thought,.story-notification{transition:none}.story-visual .client-message{opacity:1}}
+
+/* Illustrated 2D story: crisp artwork at every viewport size. */
+.story-stage{height:440px;background:#a7d0df}
+.game-scene{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1}
+.story-fallback{display:none}
+.story-scene-label{z-index:3;background:#f8fcf2e8}
+.thought{top:54px;right:12px;width:180px;font-size:13px;z-index:3}
+.story-notification{z-index:3;left:12px;right:12px;bottom:12px;background:#f0fff5}
+.customer-head{transform-origin:434px 248px;transition:transform .7s}
+.customer-body{transform-origin:434px 310px;transition:transform .7s}
+.calling-arm{transform-origin:451px 270px;transition:transform .7s}
+.phone2d{transform-origin:439px 289px;transition:transform .7s}
+.face-worried,.face-happy{display:none}
+.story-visual[data-phase="2"] .face-neutral,.story-visual[data-phase="3"] .face-neutral,.story-visual[data-phase="4"] .face-neutral,.story-visual[data-phase="5"] .face-neutral{display:none}
+.story-visual[data-phase="2"] .face-worried,.story-visual[data-phase="3"] .face-worried{display:inline}
+.story-visual[data-phase="4"] .face-happy,.story-visual[data-phase="5"] .face-happy{display:inline}
+.story-visual[data-phase="2"] .customer-head{transform:rotate(-6deg) translateY(3px)}
+.story-visual[data-phase="3"] .customer-head{transform:rotate(4deg)}
+.story-visual[data-phase="2"] .customer-body{transform:rotate(-2deg)}
+.story-visual[data-phase="3"] .calling-arm{transform:translate(-2px,-29px) rotate(-25deg)}
+.story-visual[data-phase="3"] .phone2d{transform:translate(20px,-43px) rotate(12deg)}
+.story-visual[data-phase="5"] .customer-head{transform:translateY(-3px) rotate(3deg)}
+.story-visual[data-phase="5"] .customer-body{transform:rotate(2deg)}
+.cloud-layer{animation:game-drift 14s ease-in-out infinite alternate}
+.bird-a{animation:game-bird 7s ease-in-out infinite alternate}.bird-b{animation:game-bird 9s ease-in-out infinite alternate-reverse}.bird-c{animation:game-bird 6s ease-in-out infinite alternate}
+.analysis-ring{transform-box:fill-box;transform-origin:center;animation:game-pulse 2.5s ease-in-out infinite}
+.story-visual[data-phase="1"] .analysis-ring{animation-duration:.6s}
+.pedestrian-one{animation:game-walker 9s ease-in-out infinite alternate}.pedestrian-two{animation:game-walker 12s ease-in-out infinite alternate-reverse}
+.walk-leg{transform-box:fill-box;transform-origin:top;animation:game-walk .65s ease-in-out infinite alternate}
+.story-visual[data-paused="true"] .game-scene *{animation-play-state:paused!important;transition:none!important}
+@keyframes game-drift{to{transform:translateX(16px)}}
+@keyframes game-bird{to{translate:24px -8px}}
+@keyframes game-pulse{50%{scale:1.12;opacity:.6}}
+@keyframes game-walker{to{translate:24px 0}}
+@keyframes game-walk{to{rotate:9deg}}
+@media(max-width:1000px){.story-stage{height:390px}}
+@media(max-width:760px){.story-stage{height:auto;aspect-ratio:640/440;min-height:290px}.thought{top:42px;width:145px;font-size:11px;padding:9px;right:9px}.thought span{font-size:10px}.story-notification{bottom:8px;padding:8px 10px}.story-notification strong{font-size:12px}.story-notification span:not(.whatsapp-dot){font-size:10px}.story-notification small{font-size:7px}.story-scene-label{top:9px;font-size:7px}.story-visual .flow-description{min-height:140px}}
+@media(max-width:400px){.story-stage{min-height:270px}.thought{width:132px;top:38px;font-size:10px}.story-notification{left:7px;right:7px}.whatsapp-dot{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.game-scene *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -303,9 +342,87 @@ footer{background:#201a2c;color:#b8aac7}footer .brand{color:#f0eaf6}.footerrow p
 <main id="principal" class="wrap">
 <section class="hero"><div><span class="eyebrow">Inteligência preventiva de atendimento</span><h1>Antes da reclamação, <span class="accent">existe um sinal.</span></h1><p>A Sakuena utiliza inteligência artificial para analisar históricos de faturas, identificar alterações relevantes no consumo e no faturamento e antecipar possíveis dúvidas e insatisfações. Mais contexto para <strong style="color:var(--white)">esclarecer antes que o cliente precise entrar em contato.</strong></p><div class="actions"><a class="btn" href="#contato">Converse sobre um piloto <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#como-funciona">Conheça a solução</a></div><div class="caption">Energia elétrica · Telefonia · Planos de saúde</div></div>
 <div class="flow-visual story-visual" id="flowvisual" data-phase="0" data-renderer="static">
-<div class="flow-top"><span>UMA FATURA. DUAS FORMAS DE VIVER ESSA HISTÓRIA.</span><button type="button" id="flowpause" aria-label="Pausar animação" aria-pressed="false">Ⅱ Pausar</button></div>
+<div class="flow-top"><span>UMA FATURA. UMA EXPLICAÇÃO. UM DIA MAIS TRANQUILO.</span><button type="button" id="flowpause" aria-label="Pausar animação" aria-pressed="false">Ⅱ Pausar</button></div>
 <div class="story-stage" id="flowscene" role="img" aria-label="Cena ilustrativa: uma empresa emite uma fatura. Na praça, um cliente recebe a conta e fica preocupado. Antes de ligar, recebe um esclarecimento pelo WhatsApp e sorri.">
-<div class="story-fallback"><span>EMPRESA → ANÁLISE → CLIENTE</span><strong>Uma explicação no momento certo.</strong><p>Na praça, o cliente recebe a fatura e, antes de ligar para a operadora, recebe um esclarecimento.</p></div>
+<svg class="game-scene" viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="sky2d" x2="0" y2="1"><stop stop-color="#81b9dd"/><stop offset="1" stop-color="#deedf1"/></linearGradient>
+<linearGradient id="grass2d" x2="0" y2="1"><stop stop-color="#a4cba1"/><stop offset="1" stop-color="#6a9f86"/></linearGradient>
+<linearGradient id="coat2d" x2=".8" y2="1"><stop stop-color="#8d76bd"/><stop offset="1" stop-color="#594979"/></linearGradient>
+<linearGradient id="glass2d" x2="1" y2="1"><stop stop-color="#b5dfdf"/><stop offset="1" stop-color="#6596ad"/></linearGradient>
+<filter id="paperShadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#254646" flood-opacity=".16"/></filter>
+<g id="tree2d"><path d="M-8 8 0-113 10 8" fill="#7d6960" stroke="#53685e" stroke-width="3"/><path d="m0-52-23-32m24 13 23-30" fill="none" stroke="#7d6960" stroke-width="9" stroke-linecap="round"/><path d="M-39-73C-74-91-54-132-29-131-39-164 7-180 24-153 53-162 76-127 55-105 76-77 39-52 20-69 2-47-28-49-39-73Z" fill="#538f7d" stroke="#47796e" stroke-width="3"/><path d="M-34-122c-13-22 20-40 36-24 17-10 40 7 31 24-20-13-43-4-67 0" fill="#80b09a" opacity=".8"/><path d="M-42-91c21 12 39 10 55-3" fill="none" stroke="#a5c8a8" stroke-width="5" stroke-linecap="round" opacity=".45"/></g>
+<g id="bush2d"><path d="M-35 0C-48-20-23-36-12-25-7-45 22-44 27-24 50-25 52-2 35 0Z" fill="#5c937b" stroke="#4c816d" stroke-width="2"/><path d="M-19-19q12-17 26-6" fill="none" stroke="#9ec5a1" stroke-width="4" stroke-linecap="round"/></g>
+<g id="flower2d"><path d="M0 0v-17m0 9-6-4" stroke="#5b8869" stroke-width="2"/><circle cy="-20" r="5" fill="#eac2aa"/><circle cy="-20" r="2" fill="#f9e1a0"/></g>
+<g id="bird2d" fill="none" stroke="#56778b" stroke-width="2.5" stroke-linecap="round"><path class="bird-wing" d="M-10 0Q-5-8 0 0Q5-8 10 0"/></g>
+</defs>
+<rect width="640" height="440" fill="url(#sky2d)"/>
+<circle cx="540" cy="88" r="35" fill="#fff3cb" opacity=".55"/><circle cx="540" cy="88" r="49" fill="#fff6d9" opacity=".13"/>
+<g class="cloud-layer" fill="#fff" opacity=".78"><path d="M63 84c-15-20 19-41 33-24 10-25 51-21 53 5 26-9 42 17 25 23H69Z"/><path d="M310 65c-9-15 14-28 24-18 9-19 37-15 39 1 20-3 29 14 16 19Z"/></g>
+<path d="M0 225Q61 187 125 221T277 208T443 215T640 198V320H0Z" fill="#a7c7bb" opacity=".8"/>
+<g fill="#9bb5b7" opacity=".42"><path d="M245 231v-89h25v89m9 0V124h31v107m7 0v-72h24v72m10 0V137h30v94m8 0v-57h23v57"/></g>
+<path d="M0 258Q120 223 285 250T640 236V440H0Z" fill="url(#grass2d)"/>
+<path d="M0 355Q170 275 640 327V378Q181 312 0 414Z" fill="#e7dcc3"/>
+<path d="M0 361Q170 281 640 333M0 405Q181 307 640 372" fill="none" stroke="#c7bfa9" stroke-width="2"/>
+<g stroke="#c9c2af" stroke-width="1" opacity=".65"><path d="m55 342 26 34m57-59 26 31m60-40 17 28m71-27 8 27m73-22 1 26m79-17-7 27m82-17-11 29"/></g>
+<g class="far-trees"><use href="#tree2d" transform="translate(288 272) scale(.66)"/><use href="#tree2d" transform="translate(607 279) scale(.86)"/></g>
+<g filter="url(#paperShadow)" stroke="#52687c" stroke-width="2" stroke-linejoin="round">
+<path d="m48 139 110-21 69 20v151l-69 19-110-20Z" fill="#dbe3e5"/>
+<path d="m158 118 69 20v151l-69 19Z" fill="#b9cad3"/>
+<path d="m42 138 116-24 75 23v12l-75-20-116 23Z" fill="#6b6583"/>
+<g fill="url(#glass2d)"><path d="m62 167 24-5v32l-24 5Zm39-8 24-5v32l-24 5Zm39-8 12-2v32l-12 2Zm-78 64 24-5v32l-24 5Zm39-8 24-5v32l-24 5Zm71-50 18 5v32l-18-5Zm29 9 15 4v32l-15-4Zm-29 42 18 5v32l-18-5Zm29 9 15 4v32l-15-4Z"/></g>
+<path d="m132 255 21-4v53l-21-4Z" fill="#5b7182"/><path d="m127 254 31-7 12 6-37 8Z" fill="#7a718e"/>
+<path d="m43 288 115 20 74-20v9l-74 21-115-22Z" fill="#9caeb6"/>
+<path d="m67 145 70-14v16l-70 14Z" fill="#f6f2e8" stroke="none"/>
+<text x="75" y="152" transform="rotate(-11 75 152)" font-size="8" fill="#5d5175" stroke="none" font-family="sans-serif" font-weight="700">OPERADORA</text>
+</g>
+<use href="#bush2d" transform="translate(70 307) scale(.7)"/><use href="#bush2d" transform="translate(253 290) scale(.75)"/>
+<g class="pedestrian pedestrian-one" transform="translate(260 291)" stroke="#536c70" stroke-width="2" stroke-linecap="round">
+<ellipse cy="1" rx="11" ry="3" fill="#486e64" opacity=".14" stroke="none"/><path class="walk-leg" d="m-3-20-4 18m10-18 4 18" stroke="#596779" stroke-width="5"/><path d="M-7-47q7-6 14 0l2 26h-18Z" fill="#c68c87"/><path d="m-7-43-7 17m22-17 6 17" fill="none" stroke="#d9a889" stroke-width="4"/><circle cy="-58" r="8" fill="#e3b69b"/><path d="M-8-61q1-11 12-6l4 7" fill="#6d584d" stroke="none"/>
+</g>
+<g class="pedestrian pedestrian-two" transform="translate(569 303)" stroke="#536c70" stroke-width="2" stroke-linecap="round">
+<ellipse cy="1" rx="11" ry="3" fill="#486e64" opacity=".14" stroke="none"/><path class="walk-leg" d="m-3-20-4 18m10-18 4 18" stroke="#596779" stroke-width="5"/><path d="M-7-47q7-6 14 0l2 26h-18Z" fill="#d8b776"/><path d="m-7-43-7 17m22-17 6 17" fill="none" stroke="#d9a889" stroke-width="4"/><circle cy="-58" r="8" fill="#e3b69b"/><path d="M-8-61q1-11 12-6l4 7" fill="#6d584d" stroke="none"/>
+</g>
+<g class="bench2d" stroke="#6b655c" stroke-width="3" stroke-linejoin="round">
+<ellipse cx="438" cy="377" rx="107" ry="15" fill="#3e6f63" opacity=".16" stroke="none"/>
+<path d="m350 270 168 3v15l-168-3Zm0 22 168 3v15l-168-3Z" fill="#ba8e68"/>
+<path d="m348 316 171 3 10 15-188-3Z" fill="#c59b74"/>
+<path d="m357 333-3 40m157-38 4 38m-156-103v46m147-44v46" fill="none" stroke="#4c6666" stroke-width="7"/>
+<path d="m356 276 154 3m-154 19 154 3m-162 24 167 3" stroke="#dfbb8c" stroke-width="2"/>
+</g>
+<g id="customer2d" class="customer2d" stroke="#4f4b5c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<g class="customer-body">
+<path d="M414 306q-9 8-10 25l-6 35 16 3 13-40 18-2 7 39 16-2-5-52Z" fill="#46566f"/>
+<path d="m399 362-9 12q-3 6 5 7h22l1-15m33-3 2 14h26q5-6-11-13" fill="#eee9dc"/>
+<path d="m401 377 15 1m39-4 18 1" stroke="#b5b7b5" stroke-width="2"/>
+<path d="M413 257q21-13 40 1l11 55q-31 12-57-1Z" fill="url(#coat2d)"/>
+<path d="m424 257 10 16 12-16" fill="#c4b2d7" stroke-width="2"/>
+<path d="M425 247v13q10 10 19-1v-13" fill="#e6b296"/>
+<path d="m411 267-12 25 25 6 5-10-17-3 10-15" fill="#9a83bd"/>
+<path d="m423 286 12 1 3 10-15 1" fill="#edbea1"/>
+<g class="calling-arm"><path d="m452 267 11 22-18 10-5-10 10-5-7-11" fill="#8d76b0"/><path d="m447 287-11-3-5 9 14 7" fill="#edbea1"/></g>
+</g>
+<g class="customer-head">
+<ellipse cx="402" cy="222" rx="6" ry="9" fill="#dba385"/><ellipse cx="466" cy="222" rx="6" ry="9" fill="#dba385"/>
+<path d="M402 211q0-35 32-35t32 35v17q-3 31-32 32-29-2-32-32Z" fill="#edbea1"/>
+<path d="M400 214q-9-38 16-44 7-19 28-9 16-4 25 14 11 15-1 40l-6-19q-23 6-35-7-6 16-22 15Z" fill="#514451"/>
+<path d="M410 183q14-15 32-10" fill="none" stroke="#776174" stroke-width="4"/>
+<path d="m433 222-3 11 7 1" fill="none" stroke="#c48f77" stroke-width="2"/>
+<ellipse cx="414" cy="237" rx="6" ry="3" fill="#e5a18b" opacity=".6" stroke="none"/><ellipse cx="454" cy="237" rx="6" ry="3" fill="#e5a18b" opacity=".6" stroke="none"/>
+<g class="face-neutral"><path d="m412 213 11-1m22 0 11 1" fill="none" stroke-width="3"/><ellipse cx="418" cy="222" rx="2.5" ry="4" fill="#43394c" stroke="none"/><ellipse cx="450" cy="222" rx="2.5" ry="4" fill="#43394c" stroke="none"/><path d="M426 244q8 5 16 0" fill="none"/></g>
+<g class="face-worried"><path d="m410 214 14-5m20 0 14 5" fill="none" stroke-width="3.6"/><ellipse cx="418" cy="223" rx="3" ry="5" fill="#43394c" stroke="none"/><ellipse cx="450" cy="223" rx="3" ry="5" fill="#43394c" stroke="none"/><path d="M425 246q9-9 18 0" fill="none" stroke-width="3"/><path d="M474 210q9 12 0 14-8-2 0-14" fill="#95cddf" stroke="#5d9ab4" stroke-width="1.5"/></g>
+<g class="face-happy"><path d="M411 211q7-5 14-1m18 0q7-4 14 1M412 223q6-8 12 0m20 0q6-8 12 0" fill="none" stroke-width="3"/><path d="M423 239h22q-2 15-11 15t-11-15Z" fill="#a4656e"/><path d="M426 240h16v5h-16Z" fill="#fff4df" stroke="none"/></g>
+</g>
+<g class="phone2d"><rect x="427" y="270" width="23" height="37" rx="4" fill="#3a3b50"/><rect x="430" y="274" width="17" height="26" rx="1" fill="#d0eee4" stroke="none"/><path d="M434 281h9m-9 4h9m-9 4h6" stroke="#70a495" stroke-width="1.5"/><circle cx="439" cy="303" r="1" fill="#c7c0dc" stroke="none"/></g>
+</g>
+<g class="foreground-plants"><use href="#tree2d" transform="translate(25 375) scale(.83)"/><use href="#bush2d" transform="translate(604 388) scale(1.3)"/><use href="#flower2d" transform="translate(324 389)"/><use href="#flower2d" transform="translate(300 398) scale(.8)"/><use href="#flower2d" transform="translate(553 400)"/><use href="#flower2d" transform="translate(579 408) scale(.85)"/><path d="m80 429 3-15 4 14 4-20 4 19m116-24 4-15 3 14 4-18 3 18m125 24 4-15 3 14 4-18 3 18" fill="none" stroke="#4c826c" stroke-width="3" stroke-linecap="round"/></g>
+<use class="bird bird-a" href="#bird2d" x="244" y="97"/><use class="bird bird-b" href="#bird2d" x="432" y="124"/><use class="bird bird-c" href="#bird2d" x="472" y="88" transform="scale(.8)"/>
+<path id="invoice-route2d" d="M172 172C216 125 275 134 302 196S377 189 438 272" fill="none" stroke="#8f80b0" stroke-width="2" stroke-dasharray="3 7" opacity=".45"/>
+<path id="message-route2d" d="M302 196C355 150 401 167 438 272" fill="none" stroke="none"/>
+<g class="analysis2d" transform="translate(302 196)" filter="url(#paperShadow)"><circle class="analysis-ring" r="30" fill="#f6f1ff" fill-opacity=".6" stroke="#b1a0ce" stroke-width="1.5"/><rect x="-20" y="-20" width="40" height="40" rx="12" fill="#79659d" stroke="#625185" stroke-width="2"/><path d="m-12-9 7 4-7 5m24-9-7 4 7 5m-15 8 6-23" fill="none" stroke="#c5f2df" stroke-width="2.5" stroke-linecap="round"/><text y="49" text-anchor="middle" fill="#4b5265" font-size="9" font-family="sans-serif" font-weight="700" letter-spacing="1">SAKUENA</text></g>
+<g id="invoice2d" filter="url(#paperShadow)" stroke-linejoin="round"><path d="M-17-24h27l8 8v39h-35Z" fill="#fffcf0" stroke="#a48fba" stroke-width="1.6"/><path d="M10-24v9h8" fill="#e2d8ec" stroke="#a48fba" stroke-width="1.4"/><path d="M-9-10H9M-9-4H9M-9 2H5" stroke="#a599b5" stroke-width="2"/><text x="-10" y="15" font-size="8" fill="#6a5788" font-family="sans-serif" font-weight="700">R$ 300</text></g>
+<g id="message2d" filter="url(#paperShadow)"><rect x="-22" y="-17" width="44" height="34" rx="10" fill="#38a879" stroke="#267d5c" stroke-width="2"/><path d="m-12 15-5 9 14-7" fill="#38a879"/><path d="m-9 0 6 6L10-7" fill="none" stroke="#fff9ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
 <div class="story-scene-label company-label">OPERADORA</div><div class="story-scene-label park-label">O DIA DO CLIENTE</div>
 <div class="thought" id="storythought">“Por que minha conta aumentou?”<span id="thoughtsub">Estou pensando em ligar…</span></div>
 <div class="story-notification" id="storynotification"><span class="whatsapp-dot" aria-hidden="true">✓</span><div><small>WHATSAPP · EXEMPLO ILUSTRATIVO</small><strong>Sua fatura, explicada.</strong><span>Uma mensagem chegou antes da ligação.</span></div></div>
@@ -362,140 +479,42 @@ $('savingsform').addEventListener('submit',e=>{e.preventDefault();calculateSavin
 calculateSavings();
 </script>
 
-<script type="module">
-const visual=document.getElementById('flowvisual'),host=document.getElementById('flowscene'),toggle=document.getElementById('flowpause'),hero=visual.closest('.hero');
+<script>
+(()=>{
+const visual=document.getElementById('flowvisual'),host=document.getElementById('flowscene'),toggle=document.getElementById('flowpause');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=reduced.matches,visible=true,time=0,last=0,frame=0,renderScene=null,lastPhase=-1;
-const stages=[
-['LA VIE','A ROTINA SEGUE','Um dia tranquilo. Uma nova fatura.','Enquanto o cliente aproveita a praça, a operadora prepara a cobrança.'],
-['IA','ANÁLISE PREVENTIVA','A fatura ganha contexto.','A Sakuena conecta histórico, consumo e valores para preparar um esclarecimento.'],
-['DUVIDA','A DÚVIDA APARECE','“Por que minha conta aumentou?”','O cliente abre a conta no celular, percebe a diferença e fica preocupado.'],
-['LIGAR','ANTES DA LIGAÇÃO','Ele pensa em procurar a operadora.','A dúvida ainda está ali. Mas o esclarecimento já está a caminho.'],
-['MENSAGEM','UMA MENSAGEM NO MOMENTO CERTO','A explicação chega pelo WhatsApp.','Antes de ligar, ele recebe a comparação das faturas e entende o que mudou.'],
-['ALIVIO','MAIS CLAREZA. MENOS PREOCUPAÇÃO.','Ele entende, relaxa e sorri.','O esclarecimento preventivo evita uma ligação motivada pela dúvida, nesta história ilustrativa.']
+const invoice=document.getElementById('invoice2d'),message=document.getElementById('message2d');
+const route=document.getElementById('invoice-route2d'),messageRoute=document.getElementById('message-route2d');
+const routeLength=route.getTotalLength(),messageLength=messageRoute.getTotalLength();
+const titles=[
+['A ROTINA SEGUE','Um dia tranquilo. Uma nova fatura.','Enquanto o cliente aproveita a praça, a operadora prepara a cobrança.'],
+['ANÁLISE PREVENTIVA','A fatura ganha contexto.','A Sakuena conecta histórico, consumo e valores para preparar um esclarecimento.'],
+['A DÚVIDA APARECE','“Por que minha conta aumentou?”','O cliente compara os valores no celular. A diferença provoca dúvida e preocupação.'],
+['ANTES DA LIGAÇÃO','Ele pensa em procurar a operadora.','O celular já está na mão. Mas o esclarecimento está a caminho.'],
+['UMA MENSAGEM NO MOMENTO CERTO','A explicação chega pelo WhatsApp.','Antes de ligar, ele recebe a comparação das faturas e entende o que mudou.'],
+['MAIS CLAREZA. MENOS PREOCUPAÇÃO.','Ele entende, relaxa e sorri.','Nesta história ilustrativa, a informação antecipada resolve a dúvida antes da ligação.']
 ];
+let paused=reduced.matches,visible=true,time=reduced.matches?18:0,last=0,raf=0,phase=-1;
 function phaseAt(t){const c=t%20;return c<1.4?0:c<3?1:c<7?2:c<10?3:c<15?4:5;}
-function caption(p){if(p===lastPhase)return;lastPhase=p;visual.dataset.phase=String(p);document.getElementById('flowkicker').textContent=stages[p][1];document.getElementById('flowtitle').textContent=stages[p][2];document.getElementById('flowcopy').textContent=stages[p][3];}
-function sync(){toggle.textContent=paused?'▶ Reproduzir':'Ⅱ Pausar';toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Reproduzir animação':'Pausar animação');}
-function animate(now){frame=0;if(paused||!visible||document.hidden){last=0;return;}if(last)time+=Math.min((now-last)/1000,.5);last=now;caption(phaseAt(time));renderScene?.(time);frame=requestAnimationFrame(animate);}
-function run(){if(!frame&&!paused&&visible&&!document.hidden)frame=requestAnimationFrame(animate);}
-function stop(){cancelAnimationFrame(frame);frame=0;last=0;}
-toggle.addEventListener('click',()=>{paused=!paused;sync();if(paused)stop();else run();});
-reduced.addEventListener('change',()=>{paused=reduced.matches;sync();stop();if(paused){caption(5);renderScene?.(18);}else run();});
+const clamp=x=>Math.max(0,Math.min(1,x));
+function move(el,path,length,u){const pt=path.getPointAtLength(length*clamp(u));el.setAttribute('transform','translate('+pt.x+' '+pt.y+')');}
+function paint(){
+const c=time%20,p=phaseAt(time);
+if(p!==phase){phase=p;visual.dataset.phase=String(p);document.getElementById('flowkicker').textContent=titles[p][0];document.getElementById('flowtitle').textContent=titles[p][1];document.getElementById('flowcopy').textContent=titles[p][2];document.getElementById('thoughtsub').textContent=p===3?'Vou ligar para entender…':'Mês passado: R$ 200. Agora: R$ 300.';}
+invoice.style.display=c>=.25&&c<3.5?'':'none';move(invoice,route,routeLength,(c-.25)/2.8);
+message.style.display=c>=9.3&&c<11.1?'':'none';move(message,messageRoute,messageLength,(c-9.3)/1.6);
+}
+function sync(){visual.dataset.paused=String(paused);toggle.textContent=paused?'▶ Reproduzir':'Ⅱ Pausar';toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Reproduzir animação':'Pausar animação');}
+function tick(now){raf=0;if(paused||!visible||document.hidden){last=0;return;}if(last)time+=Math.min((now-last)/1000,.5);last=now;paint();raf=requestAnimationFrame(tick);}
+function run(){if(!raf&&!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick);}
+function stop(){cancelAnimationFrame(raf);raf=0;last=0;}
+toggle.addEventListener('click',()=>{paused=!paused;sync();stop();run();});
+reduced.addEventListener('change',()=>{paused=reduced.matches;if(paused)time=18;sync();stop();paint();run();});
 document.addEventListener('visibilitychange',()=>{stop();run();});
-const observer=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)run();else stop();},{threshold:.02});observer.observe(hero);
-sync();caption(paused?5:0);
-try{
-const T=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
-const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0x000000,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;
-renderer.domElement.setAttribute('aria-hidden','true');host.appendChild(renderer.domElement);
-const scene=new T.Scene();scene.fog=new T.Fog(0xb9dfec,22,48);
-const camera=new T.PerspectiveCamera(37,1,.1,80);camera.position.set(10,8.8,15);camera.lookAt(0,1,0);
-scene.add(new T.HemisphereLight(0xe7f7ff,0x91a579,2.6));
-const sun=new T.DirectionalLight(0xffefcf,3);sun.position.set(-5,12,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-12;sun.shadow.camera.right=12;sun.shadow.camera.top=12;sun.shadow.camera.bottom=-12;sun.shadow.normalBias=.04;scene.add(sun);
-const palette={grass:0x8bbd91,path:0xe2d5bb,wood:0xa77550,trunk:0x88604c,leaf:0x4d9a7b,skin:0xe8b38e,shirt:0x7364a4,pants:0x334b62,company:0xdce3ec,mint:0x43ccac,purple:0x8564b3};
-const mats={};function mat(color){return mats[color]||(mats[color]=new T.MeshStandardMaterial({color,roughness:.85}));}
-function mesh(geo,color,parent=scene){const o=new T.Mesh(geo,mat(color));o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
-function box(w,h,d,color,x,y,z,parent=scene){const o=mesh(new T.BoxGeometry(w,h,d),color,parent);o.position.set(x,y,z);return o;}
-function sphere(r,color,x,y,z,parent=scene){const o=mesh(new T.SphereGeometry(r,20,14),color,parent);o.position.set(x,y,z);return o;}
-function cylinder(r1,r2,h,color,x,y,z,parent=scene){const o=mesh(new T.CylinderGeometry(r1,r2,h,12),color,parent);o.position.set(x,y,z);return o;}
-function limb(a,b,r,color,parent){const av=new T.Vector3(...a),bv=new T.Vector3(...b),o=mesh(new T.CylinderGeometry(r,r,av.distanceTo(bv),10),color,parent);o.position.copy(av).add(bv).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),bv.sub(av).normalize());return o;}
-function labelTexture(text,bg,fg,width=512,height=128){const c=document.createElement('canvas');c.width=width;c.height=height;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,width,height);x.fillStyle=fg;x.font='600 '+Math.round(height*.36)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,width/2,height/2);return new T.CanvasTexture(c);}
-function plate(text,w,h,x,y,z,bg='#f6f7fb',fg='#3c3855',parent=scene){const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:labelTexture(text,bg,fg),side:T.DoubleSide}));o.position.set(x,y,z);parent.add(o);return o;}
-const ground=cylinder(7.8,8,.3,0x8caf82,0,-.2,0);ground.receiveShadow=true;
-box(12,.035,2.2,0xd6ccb9,0,-.025,1.4);
-for(let i=0;i<24;i++)for(let j=0;j<4;j++)box(.47,.012,.49,(i+j)%3===0?0xc7bea9:0xe1d9c8,-5.75+i*.5,.003,.62+j*.52);
-const garden=new T.Group();scene.add(garden);
-for(let i=0;i<55;i++){const a=i*2.399,x=Math.cos(a)*(3.8+(i%5)*.62),z=Math.sin(a)*(3.6+(i%4)*.56);if(z>.3&&z<2.7)continue;const tuft=new T.Group();tuft.position.set(x,0,z);garden.add(tuft);for(let j=0;j<3;j++){const blade=mesh(new T.ConeGeometry(.055,.25+j*.08,5),0x568758,tuft);blade.position.set((j-1)*.08,.12,0);}if(i%3===0){limb([0,0,0],[0,.38,0],.018,0x54825b,tuft);sphere(.085,[0xd08ba0,0xf2cf88,0xe2e1f0][i%3],0,.4,0,tuft);}}
-function lamp(x,z){const g=new T.Group();g.position.set(x,0,z);scene.add(g);cylinder(.065,.09,2.8,0x465d62,0,1.4,0,g);cylinder(.18,.24,.1,0x465d62,0,.05,0,g);box(.42,.12,.42,0x3a5059,0,2.96,0,g);box(.27,.38,.27,0xffedbb,0,2.72,0,g);box(.4,.08,.4,0x3a5059,0,2.5,0,g);}
-lamp(-2,2.8);lamp(4,-1.6);
-const planter=cylinder(.9,1,.32,0xd9d3c3,-3,0,-3.8);cylinder(.8,.8,.04,0x648c74,-3,.18,-3.8);
-for(let i=0;i<10;i++){const a=i*.628;sphere(.26,0x5d926e,-3+Math.cos(a)*.55,.35,-3.8+Math.sin(a)*.55);}
-
-const company=new T.Group();company.position.set(-4,0,-1.4);scene.add(company);
-box(2.6,3.5,2.1,palette.company,0,1.75,0,company);box(2.85,.2,2.3,0x5a6486,0,3.55,0,company);
-for(let row=0;row<2;row++)for(let col=0;col<3;col++){box(.51,.57,.04,0x79abc5,-.85+col*.85,2.65-row*.95,1.075,company);box(.025,.57,.05,0xe7eff5,-.85+col*.85,2.65-row*.95,1.1,company);}
-box(.62,1.12,.07,0x58738a,.56,.56,1.1,company);
-box(2.95,.12,.7,0x636e89,0,1.2,1.3,company);
-for(let j=0;j<6;j++)box(.04,3.25,.05,0xc2cfdb,-1.18+j*.47,1.7,1.1,company);
-box(3,.15,.6,0xb7c4cf,0,.08,1.25,company);
-box(.055,.055,.055,0xe5ce95,.75,.55,1.16,company);
-plate('OPERADORA',2.1,.36,0,3.14,1.09,'#f0eef7','#4c3c6c',company);
-function tree(x,z,scale=1){const g=new T.Group();g.position.set(x,0,z);g.scale.setScalar(scale);scene.add(g);cylinder(.12,.19,1.6,palette.trunk,0,.8,0,g);limb([0,.8,0],[.5,1.9,0],.07,palette.trunk,g);limb([0,1,0],[-.4,1.8,.1],.065,palette.trunk,g);
-for(let k=0;k<13;k++){const a=k*2.399,r=.22+(k%3)*.21;const leaf=sphere(.44+(k%3)*.09,[0x4d8769,0x609b73,0x78a67b,0x537e60][k%4],Math.cos(a)*r,1.85+(k%4)*.22,Math.sin(a)*r,g);leaf.scale.set(1,.9,1);}return g;}
-tree(4.6,-2.9,1.2);tree(-.3,-3.2,1.3);tree(-6,1.8,.8);tree(5.4,2.7,.8);
-for(let i=0;i<12;i++){const x=-1.8+i*.48;const z=-2.5+Math.sin(i*4)*.3;sphere(.15,i%3===0?0xe6b2c5:0x6b9a65,x,.14,z);}
-const bench=new T.Group();bench.position.set(2.2,0,1);scene.add(bench);
-for(let i=0;i<4;i++)box(2.65,.1,.16,palette.wood,0,.83,-.28+i*.2,bench);
-for(let i=0;i<3;i++)box(2.65,.15,.12,palette.wood,0,1.19+i*.23,-.48,bench);
-[-1.05,1.05].forEach(x=>{box(.1,.82,.1,0x455764,x,.41,-.28,bench);box(.1,.82,.1,0x455764,x,.41,.3,bench);box(.1,1.5,.1,0x455764,x,.85,-.5,bench);});
-const person=new T.Group();person.position.set(2.2,0,1.05);scene.add(person);
-const body=new T.Group();body.position.set(0,.9,0);person.add(body);
-const torso=mesh(new T.CapsuleGeometry(.3,.46,6,12),palette.shirt,body);torso.position.set(0,.55,0);torso.scale.z=.8;
-const headPivot=new T.Group();headPivot.position.set(0,1.21,.02);headPivot.scale.setScalar(1.4);body.add(headPivot);
-sphere(.32,palette.skin,0,0,0,headPivot);const hair=mesh(new T.SphereGeometry(.335,24,16,0,Math.PI*2,0,Math.PI*.49),0x45372f,headPivot);hair.position.set(0,.03,-.02);sphere(.065,palette.skin,0,-.045,.35,headPivot);
-sphere(.075,palette.skin,-.31,-.015,0,headPivot);sphere(.075,palette.skin,.31,-.015,0,headPivot);
-const faceCanvas=document.createElement('canvas');faceCanvas.width=256;faceCanvas.height=256;const fc=faceCanvas.getContext('2d'),faceTexture=new T.CanvasTexture(faceCanvas);
-const face=new T.Mesh(new T.PlaneGeometry(.48,.44),new T.MeshBasicMaterial({map:faceTexture,transparent:true,depthWrite:false}));face.position.set(0,-.035,.342);headPivot.add(face);
-function expression(kind){fc.clearRect(0,0,256,256);fc.strokeStyle='#453a39';fc.fillStyle='#453a39';fc.lineWidth=8;fc.lineCap='round';
-fc.beginPath();fc.ellipse(80,100,9,kind==='happy'?5:12,0,0,Math.PI*2);fc.ellipse(174,100,9,kind==='happy'?5:12,0,0,Math.PI*2);fc.fill();
-fc.lineWidth=6;fc.beginPath();if(kind==='worried'){fc.moveTo(60,76);fc.lineTo(99,62);fc.moveTo(154,62);fc.lineTo(193,76);fc.moveTo(87,182);fc.quadraticCurveTo(128,145,170,182);}else if(kind==='happy'){fc.moveTo(62,69);fc.quadraticCurveTo(81,57,101,69);fc.moveTo(153,69);fc.quadraticCurveTo(174,57,194,69);fc.moveTo(78,156);fc.quadraticCurveTo(128,205,178,156);}else{fc.moveTo(62,71);fc.lineTo(100,71);fc.moveTo(154,71);fc.lineTo(192,71);fc.moveTo(95,166);fc.quadraticCurveTo(128,179,163,166);}fc.stroke();if(kind==='happy'){fc.fillStyle='#ffffff';fc.beginPath();fc.moveTo(87,162);fc.quadraticCurveTo(128,187,168,162);fc.quadraticCurveTo(128,202,87,162);fc.fill();}faceTexture.needsUpdate=true;}
-expression('neutral');
-// Small facial details give the close-up a clear silhouette.
-sphere(.035,0xf2c4a7,-.17,-.105,.276,headPivot);sphere(.035,0xf2c4a7,.17,-.105,.276,headPivot);
-const fringe=mesh(new T.SphereGeometry(.18,20,12),0x45372f,headPivot);fringe.scale.set(1.35,.42,.65);fringe.position.set(-.1,.235,.21);
-
-limb([-.18,.94,0],[-.22,.88,.55],.14,palette.pants,person);limb([.18,.94,0],[.25,.88,.55],.14,palette.pants,person);
-limb([-.22,.88,.55],[-.23,.21,.69],.11,palette.pants,person);limb([.25,.88,.55],[.28,.21,.69],.11,palette.pants,person);
-box(.25,.15,.43,0xf2ede6,-.23,.14,.83,person);box(.25,.15,.43,0xf2ede6,.28,.14,.83,person);
-const leftArm=new T.Group();leftArm.position.set(-.31,.85,.02);body.add(leftArm);limb([0,0,0],[.12,-.36,.27],.085,palette.shirt,leftArm);limb([.12,-.36,.27],[.4,-.22,.48],.07,palette.skin,leftArm);
-const rightArm=new T.Group();rightArm.position.set(.31,.85,.02);body.add(rightArm);limb([0,0,0],[-.03,-.25,.3],.085,palette.shirt,rightArm);limb([-.03,-.25,.3],[-.15,-.12,.5],.07,palette.skin,rightArm);
-const phone=new T.Group();phone.position.set(.2,.78,.65);phone.rotation.x=-.48;body.add(phone);box(.22,.4,.035,0x223642,0,0,0,phone);const screen=box(.185,.325,.01,0xc2f1e2,0,0,.025,phone);plate('R$ 300',.17,.07,0,.04,.034,'#c2f1e2','#214b45',phone);
-const ai=new T.Group();ai.position.set(-.9,2.2,.1);scene.add(ai);
-const core=mesh(new T.IcosahedronGeometry(.43,1),palette.purple,ai);
-const ring=new T.Mesh(new T.TorusGeometry(.65,.025,8,64),mat(palette.mint));ai.add(ring);
-plate('IA',.55,.3,0,0,.47,'#8564b3','#ffffff',ai);
-const bill=new T.Group();scene.add(bill);box(.65,.84,.04,0xfffbf2,0,0,0,bill);
-for(let i=0;i<5;i++)box(i===4?.25:.45,.028,.012,i===0?0x876eb1:0xa8afbc,-.03,.25-i*.11,.028,bill);
-const delivery=new T.Group();scene.add(delivery);box(.56,.36,.06,0x43ccac,0,0,0,delivery);plate('✓',.4,.24,0,0,.04,'#43ccac','#173f35',delivery);
-const pathBill=new T.CatmullRomCurve3([new T.Vector3(-4,3,-.2),new T.Vector3(-2.8,3.5,.7),new T.Vector3(-.9,2.2,.1),new T.Vector3(1,2.8,1.5),new T.Vector3(2.4,1.7,1.7)]);
-const pathMessage=new T.CatmullRomCurve3([new T.Vector3(-.9,2.2,.1),new T.Vector3(.2,3.1,.4),new T.Vector3(1.8,2.8,1),new T.Vector3(2.4,1.7,1.7)]);
-const trailMat=new T.LineBasicMaterial({color:0x63a6ad,transparent:true,opacity:.25});const trajectory=new T.Line(new T.BufferGeometry().setFromPoints(pathBill.getPoints(80)),trailMat);scene.add(trajectory);
-function walker(color,x,z,offset){const g=new T.Group();g.position.set(x,0,z);g.scale.setScalar(.65);scene.add(g);sphere(.25,0xd7a384,0,1.65,0,g);const top=mesh(new T.CapsuleGeometry(.22,.43,4,10),color,g);top.position.y=1.1;const legs=[];[-.13,.13].forEach(v=>{const leg=box(.13,.7,.15,0x536277,v,.4,0,g);legs.push(leg);});return {g,legs,x,z,offset};}
-const walkers=[walker(0xbb817c,-1.5,-1.8,0),walker(0x5a82b3,5.4,-.7,2),walker(0xe4c17f,-5.4,2.2,4)];
-const birds=[];for(let i=0;i<4;i++){const g=new T.Group(),wings=[];scene.add(g);for(const sign of [-1,1]){const wing=new T.Mesh(new T.ConeGeometry(.15,.5,3),mat(0x6e8291));wing.rotation.z=sign*1.15;wing.position.x=sign*.14;g.add(wing);wings.push(wing);}g.scale.setScalar(.5);birds.push({g,wings,offset:i*1.6});}
-const clouds=[];for(let i=0;i<3;i++){const g=new T.Group();g.position.set(-4+i*4,6,-4);scene.add(g);for(let j=0;j<3;j++){const m=sphere(.7,0xffffff,j*.65,Math.sin(j)*.2,0,g);m.castShadow=false;}g.scale.set(.9,.4,.6);clouds.push(g);}
-let emotion='';
-function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(camera.aspect<1.25?12:10,camera.aspect<1.25?11:8.8,camera.aspect<1.25?20:15);camera.lookAt(0,1.4,0);camera.updateProjectionMatrix();renderScene?.(paused?18:time);}
-let cameraFocus=0;
-const widePosition=new T.Vector3(),closePosition=new T.Vector3(),lookPosition=new T.Vector3();
-const resize=new ResizeObserver(size);resize.observe(host);size();
-renderScene=t=>{
-const c=t%20,p=phaseAt(t),wanted=p===2||p===3?'worried':p>=4?'happy':'neutral';if(wanted!==emotion){expression(wanted);emotion=wanted;}
-const desired=p>=2?1:0;cameraFocus=T.MathUtils.lerp(cameraFocus,desired,.025);
-const narrow=camera.aspect<1.25;
-widePosition.set(narrow?12:10,narrow?10:8.8,narrow?20:15);
-closePosition.set(narrow?5:4.6,narrow?3.8:3.3,narrow?9:7.5);
-camera.position.lerpVectors(widePosition,closePosition,cameraFocus);
-lookPosition.set(2.2*cameraFocus,1.25+.45*cameraFocus,1*cameraFocus);camera.lookAt(lookPosition);
-headPivot.rotation.y=T.MathUtils.lerp(headPivot.rotation.y,p>=2?.38:.15,.04);
-core.rotation.y=t*.45;core.rotation.z=Math.sin(t*.4)*.15;ring.rotation.set(t*.15,t*.2,.2);
-ai.scale.setScalar(p===1?1+Math.sin(t*3)*.07:.9);
-bill.visible=c>=.35&&c<3.4;if(bill.visible){const u=T.MathUtils.smoothstep(c,.35,3.1);bill.position.copy(pathBill.getPointAt(u));bill.rotation.set(-.1,Math.sin(t)*.2,Math.sin(t*1.6)*.06);bill.scale.setScalar(c<3?1:Math.max(.1,1-(c-3)*2));}
-delivery.visible=c>=9.5&&c<12;if(delivery.visible){delivery.position.copy(pathMessage.getPointAt(T.MathUtils.smoothstep(c,9.5,11)));delivery.rotation.y=Math.sin(t)*.1;}
-body.rotation.x=T.MathUtils.lerp(body.rotation.x,p===2||p===3?.13:p===5?-.04:0,.04);
-headPivot.rotation.x=T.MathUtils.lerp(headPivot.rotation.x,p===3?-.12:p===2?-.1:-.04,.05);
-headPivot.rotation.z=Math.sin(t*.9)*(p===2?.06:.012);
-rightArm.rotation.x=T.MathUtils.lerp(rightArm.rotation.x,p===3?-1.25:p===2?-.25:0,.05);leftArm.rotation.z=T.MathUtils.lerp(leftArm.rotation.z,p===2?-.35:0,.05);phone.position.y=T.MathUtils.lerp(phone.position.y,p===3?1.03:.78,.05);
-walkers.forEach(w=>{w.g.position.x=w.x+Math.sin(t*.16+w.offset)*1.3;w.g.rotation.y=Math.cos(t*.16+w.offset)>0?Math.PI/2:-Math.PI/2;w.legs.forEach((leg,i)=>leg.rotation.x=Math.sin(t*2.4+w.offset+i*Math.PI)*.25);});
-birds.forEach(b=>{b.g.position.set(Math.sin(t*.09+b.offset)*6,4.8+Math.sin(t*.22+b.offset)*.25,-2+Math.cos(t*.1+b.offset));b.g.rotation.y=t*.09+b.offset;b.wings.forEach((w,i)=>w.rotation.z=(i?1:-1)*(1+Math.sin(t*4+b.offset)*.45));});
-clouds.forEach((g,i)=>g.position.x=-4+i*4+Math.sin(t*.025+i)*.7);
-renderer.render(scene,camera);
-};
-renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();paused=true;sync();visual.dataset.renderer='static';caption(5);});
-visual.dataset.renderer='webgl';renderScene(paused?18:0);run();
-window.addEventListener('pagehide',()=>{stop();observer.disconnect();resize.disconnect();renderer.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.map?.dispose();m.dispose();});}});},{once:true});
-}catch(error){visual.dataset.renderer='static';paused=true;toggle.hidden=true;caption(5);}
+const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;visual.dataset.paused=String(paused||!visible);stop();run();},{threshold:.04});observer.observe(host);
+visual.dataset.renderer='illustrated-2d';sync();paint();run();
+window.addEventListener('pagehide',()=>{stop();observer.disconnect();},{once:true});
+})();
 </script>
 <script>
 (()=>{
