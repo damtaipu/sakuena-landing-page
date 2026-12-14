@@ -316,7 +316,7 @@ try{
  curves.forEach((curve,index)=>{scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(70)),new THREE.LineBasicMaterial({color:index===3?mint:lilac,transparent:true,opacity:.25})));for(let j=0;j<5;j++){const particle=new THREE.Mesh(new THREE.SphereGeometry(j===0?.055:.03,10,8),new THREE.MeshBasicMaterial({color:index===3?mint:lilac,transparent:true,opacity:.8}));scene.add(particle);particles.push({mesh:particle,curve,index,offset:j/5});}});
  const dustPos=new Float32Array(100*3);for(let i=0;i<100;i++){dustPos[i*3]=(Math.sin(i*127.1)*.5)*11;dustPos[i*3+1]=(Math.cos(i*61.7)*.5)*5;dustPos[i*3+2]=Math.sin(i*31.7)*2-1;}
  const dustGeometry=new THREE.BufferGeometry();dustGeometry.setAttribute('position',new THREE.BufferAttribute(dustPos,3));const dust=new THREE.Points(dustGeometry,new THREE.PointsMaterial({color:lilac,size:.018,transparent:true,opacity:.35}));scene.add(dust);
- function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=camera.aspect<1.5?19:16;camera.updateProjectionMatrix();}
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=camera.aspect<1.5?15:11.5;camera.updateProjectionMatrix();}
  const resize=new ResizeObserver(size);resize.observe(host);size();
  renderScene=t=>{
  const phase=Math.floor(t%18/6),cycle=t%18;
