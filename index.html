@@ -212,6 +212,10 @@ section{border-bottom-color:#c9bfd3}.flow article{background:#eeebf2;border-colo
 .client-message p.bill-guidance{margin-top:10px}.bill-example{display:block;font-size:10px;color:#b0c3bc;margin-top:8px}
 @media(max-width:760px){.flow-steps span{padding:10px 7px}.bill-comparison dd{font-size:18px}.bill-comparison>div{padding:9px}}
 @media(prefers-reduced-motion:reduce){.flow-steps span,.client-message{transition:none!important}.flow-visual .flow-steps span:is(:hover,:focus-visible),.flow-visual .client-message:hover{transform:none}}
+
+.hero{position:relative}.hero>div{position:relative;z-index:1}
+.hero-particles{position:absolute;left:50%;top:0;width:100vw;height:100%;transform:translateX(-50%);z-index:0;pointer-events:none;opacity:.85}
+@media(prefers-reduced-motion:reduce){.hero-particles{display:none}}
 </style>
 </head>
 <body>
@@ -269,6 +273,7 @@ calculateSavings();
 </script>
 <script type="module">
 const visual=document.getElementById('flowvisual'),host=document.getElementById('flowscene'),toggle=document.getElementById('flowpause');
+const hero=visual.closest('.hero');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=motion.matches,inView=true,elapsed=0,last=0,frame=0,renderScene=null;
 const captions=[
@@ -299,7 +304,7 @@ function resume(){if(!frame&&!paused&&!document.hidden&&inView)frame=requestAnim
 toggle.addEventListener('click',()=>{paused=!paused;buttonState();if(paused){cancelAnimationFrame(frame);frame=0;last=0;}else resume();});
 motion.addEventListener('change',()=>{paused=motion.matches;buttonState();if(paused){cancelAnimationFrame(frame);frame=0;last=0;updateCaption(2);if(renderScene)renderScene(15);}else resume();});
 document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){cancelAnimationFrame(frame);frame=0;}else resume();});
-new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;last=0;if(!inView){cancelAnimationFrame(frame);frame=0;}else resume();},{threshold:.05}).observe(host);
+new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;last=0;if(!inView){cancelAnimationFrame(frame);frame=0;}else resume();},{threshold:.01}).observe(hero);
 buttonState();updateCaption(paused?2:0);
 try{
  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
@@ -338,10 +343,50 @@ try{
  curves.forEach((curve,index)=>{scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(70)),new THREE.LineBasicMaterial({color:index===3?mint:lilac,transparent:true,opacity:.25})));for(let j=0;j<5;j++){const particle=new THREE.Mesh(new THREE.SphereGeometry(j===0?.055:.03,10,8),new THREE.MeshBasicMaterial({color:index===3?mint:lilac,transparent:true,opacity:.8}));scene.add(particle);particles.push({mesh:particle,curve,index,offset:j/5});}});
  const dustPos=new Float32Array(100*3);for(let i=0;i<100;i++){dustPos[i*3]=(Math.sin(i*127.1)*.5)*11;dustPos[i*3+1]=(Math.cos(i*61.7)*.5)*5;dustPos[i*3+2]=Math.sin(i*31.7)*2-1;}
  const dustGeometry=new THREE.BufferGeometry();dustGeometry.setAttribute('position',new THREE.BufferAttribute(dustPos,3));const dust=new THREE.Points(dustGeometry,new THREE.PointsMaterial({color:lilac,size:.018,transparent:true,opacity:.35}));scene.add(dust);
- function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=camera.aspect<1.5?15:11.5;camera.updateProjectionMatrix();}
- const resize=new ResizeObserver(size);resize.observe(host);size();
+
+ // Full-section particle field, mapped to the real projected analysis center.
+ const field=document.createElement('canvas');field.className='hero-particles';field.setAttribute('aria-hidden','true');hero.prepend(field);
+ const fieldCtx=field.getContext('2d');let fieldWidth=1,fieldHeight=1,fieldRatio=1,targetX=0,targetY=0;
+ const targetProjection=new THREE.Vector3(),seeds=Array.from({length:96},(_,i)=>({angle:i*2.3999632297,offset:(i*.61803398875)%1,speed:.032+(i%7)*.003,bend:Math.sin(i*4.7),size:.8+(i%4)*.35,mint:i%4===0}));
+ function resizeField(){
+  fieldWidth=field.clientWidth;fieldHeight=hero.clientHeight;fieldRatio=Math.min(devicePixelRatio,1.5);
+  field.width=Math.round(fieldWidth*fieldRatio);field.height=Math.round(fieldHeight*fieldRatio);
+  fieldCtx.setTransform(fieldRatio,0,0,fieldRatio,0,0);
+  targetProjection.set(0,0,0).project(camera);
+  const sceneBounds=host.getBoundingClientRect(),bounds=field.getBoundingClientRect();
+  targetX=sceneBounds.left-bounds.left+(targetProjection.x*.5+.5)*sceneBounds.width;
+  targetY=sceneBounds.top-bounds.top+(-targetProjection.y*.5+.5)*sceneBounds.height;
+ }
+ function drawField(t){
+  if(!fieldCtx)return;
+  fieldCtx.clearRect(0,0,fieldWidth,fieldHeight);
+  if(motion.matches)return;
+  const amount=fieldWidth<760?50:96;
+  function point(seed,u){
+   const radius=Math.hypot(fieldWidth,fieldHeight)*.62;
+   const sx=fieldWidth*.5+Math.cos(seed.angle)*radius,sy=fieldHeight*.48+Math.sin(seed.angle)*radius;
+   const bend=seed.bend*Math.min(fieldWidth,fieldHeight)*.22;
+   const cx=(sx+targetX)*.5+Math.sin(seed.angle)*bend,cy=(sy+targetY)*.5-Math.cos(seed.angle)*bend;
+   const v=1-u;
+   return {x:v*v*sx+2*v*u*cx+u*u*targetX,y:v*v*sy+2*v*u*cy+u*u*targetY};
+  }
+  seeds.slice(0,amount).forEach(seed=>{
+   const u=(t*seed.speed+seed.offset)%1,pt=point(seed,u),trail=point(seed,Math.max(0,u-.018));
+   const fade=Math.min(1,u*8)*Math.min(1,(1-u)*9);
+   const color=seed.mint?'116,228,193':'190,164,223';
+   fieldCtx.strokeStyle='rgba('+color+','+(fade*.16)+')';fieldCtx.lineWidth=seed.size*.65;
+   fieldCtx.beginPath();fieldCtx.moveTo(trail.x,trail.y);fieldCtx.lineTo(pt.x,pt.y);fieldCtx.stroke();
+   fieldCtx.fillStyle='rgba('+color+','+(fade*.42)+')';fieldCtx.beginPath();fieldCtx.arc(pt.x,pt.y,seed.size,0,Math.PI*2);fieldCtx.fill();
+  });
+  const glow=fieldCtx.createRadialGradient(targetX,targetY,1,targetX,targetY,42);
+  glow.addColorStop(0,'rgba(116,228,193,.09)');glow.addColorStop(1,'rgba(116,228,193,0)');
+  fieldCtx.fillStyle=glow;fieldCtx.fillRect(targetX-42,targetY-42,84,84);
+ }
+
+ function size(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=camera.aspect<1.5?15:11.5;camera.updateProjectionMatrix();resizeField();if(renderScene)renderScene(elapsed);}
+ const resize=new ResizeObserver(size);resize.observe(host);resize.observe(hero);size();
  renderScene=t=>{
- const phase=Math.floor(t%18/6),cycle=t%18;
+ const phase=Math.floor(t%18/6),cycle=t%18;drawField(t);
  docs.forEach((d,i)=>{d.position.y=[1.3,-.8,-.1][i]+Math.sin(t*.6+i)*.09;d.rotation.y=Math.sin(t*.3+i)*.15;d.scale.lerp(new THREE.Vector3().setScalar(phase===0&&hoveredStep===0?1.15:1),.08);});
  coreMesh.rotation.set(t*.12,t*.18,0);rings.forEach((r,i)=>{r.rotation.z=t*(i%2?-.13:.1);r.material.opacity=phase===1?.65:.3;});
  core.scale.lerp(new THREE.Vector3().setScalar((phase===1&&hoveredStep===1?1.2:1)+Math.sin(t*1.4)*.025),.08);dust.rotation.z=Math.sin(t*.05)*.025;
@@ -349,7 +394,7 @@ try{
  const reveal=THREE.MathUtils.smoothstep(cycle,11.5,13);bubble.scale.setScalar(.75+.25*reveal);bubbleFace.material.opacity=.05+.2*reveal;bubbleOutline.material.opacity=.2+.75*reveal;
  phone.scale.lerp(new THREE.Vector3().setScalar(phase===2&&hoveredStep===2?1.15:1),.08);phone.position.y=Math.sin(t*.5)*.045;renderer.render(scene,camera);
  };
- renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;buttonState();cancelAnimationFrame(frame);frame=0;visual.dataset.renderer='static';updateCaption(2);});
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;buttonState();cancelAnimationFrame(frame);frame=0;visual.dataset.renderer='static';field.hidden=true;updateCaption(2);});
  visual.dataset.renderer='webgl';renderScene(paused?15:0);resume();
  window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.dispose());}});},{once:true});
 }catch(error){visual.dataset.renderer='static';paused=true;toggle.hidden=true;updateCaption(2);}
