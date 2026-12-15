@@ -334,103 +334,47 @@ footer{background:#201a2c;color:#b8aac7}footer .brand{color:#f0eaf6}.footerrow p
 @media(max-width:760px){.story-stage{height:auto;aspect-ratio:640/440;min-height:290px}.thought{top:42px;width:145px;font-size:11px;padding:9px;right:9px}.thought span{font-size:10px}.story-notification{bottom:8px;padding:8px 10px}.story-notification strong{font-size:12px}.story-notification span:not(.whatsapp-dot){font-size:10px}.story-notification small{font-size:7px}.story-scene-label{top:9px;font-size:7px}.story-visual .flow-description{min-height:140px}}
 @media(max-width:400px){.story-stage{min-height:270px}.thought{width:132px;top:38px;font-size:10px}.story-notification{left:7px;right:7px}.whatsapp-dot{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){.game-scene *{animation:none!important;transition:none!important}}
+
+/* Full-bleed pixel-art hero, with foreground content independent of the scene. */
+.hero.pixel-hero{isolation:isolate;position:relative;display:block;width:100vw;max-width:none;margin-left:calc(50% - 50vw);min-height:820px;padding:120px max(32px,calc((100vw - 1180px)/2)) 100px;overflow:hidden;border-bottom:1px solid #ffffff18;background:#597c87}
+.hero.pixel-hero:before,.hero.pixel-hero:after{display:none}
+.pixel-background{position:absolute;inset:0;z-index:-3;pointer-events:none}
+.pixel-background canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.pixel-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#201b38fa 0%,#201b38ef 25%,#201b38c9 43%,#201b3845 65%,#201b380a 100%),linear-gradient(0deg,#201b38d9,transparent 38%,#201b3820)}
+.pixel-content{position:relative;width:min(49%,565px);z-index:1}
+.pixel-content h1{font-size:clamp(44px,4.7vw,68px)}
+.pixel-content p{color:#e0d9e9;max-width:530px}.pixel-content .caption{color:#cec3db}
+.pixel-controls{position:absolute;top:30px;left:max(32px,calc((100vw - 1180px)/2));right:max(32px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px}
+.pixel-controls>span{font-size:9px;letter-spacing:1.8px;color:#dcd1e8}.pixel-controls button{font-size:11px;padding:9px 13px;background:#201b38b3;border:1px solid #d7c9ec55;color:#fff;border-radius:4px;backdrop-filter:blur(8px)}
+.pixel-thought{position:absolute;right:12%;top:19%;padding:15px 19px;background:#fff4dc;color:#493b4a;border:3px solid #493b4a;box-shadow:5px 5px 0 #493b4a33;opacity:0;translate:0 8px;transition:opacity .25s,translate .25s;max-width:245px;pointer-events:none}
+.pixel-thought:after{content:"";position:absolute;bottom:-12px;left:55%;width:14px;height:14px;background:#fff4dc;border-right:3px solid #493b4a;border-bottom:3px solid #493b4a;rotate:45deg}
+.pixel-thought small{display:block;letter-spacing:1px;font-size:8px;color:#8a6275}.pixel-thought strong{display:block;font-size:20px}.pixel-thought span{display:block;font-size:12px}
+.pixel-hero[data-phase="2"] .pixel-thought,.pixel-hero[data-phase="3"] .pixel-thought{opacity:1;translate:0 0}
+.pixel-story{position:absolute;right:max(32px,calc((100vw - 1180px)/2));bottom:30px;width:min(450px,40%);padding:19px 22px;background:#221c36e8;border:1px solid #e2d1f338;border-radius:5px;box-shadow:0 12px 35px #1c203233;backdrop-filter:blur(12px)}
+.pixel-story>small{font-size:8px;letter-spacing:1.5px;color:#a4e9cd}.pixel-story h3{font-size:18px;margin:7px 0}.pixel-story>p{font-size:12px!important;line-height:1.5;margin:0;color:#ddd4e5}.pixel-note{display:block;font-size:8px;color:#b5a9c6;margin-top:12px}.pixel-progress{display:flex;gap:5px;margin-bottom:11px}.pixel-progress i{height:3px;width:27px;background:#ffffff2b}
+.pixel-hero[data-phase="0"] .pixel-progress i:nth-child(1),.pixel-hero[data-phase="1"] .pixel-progress i:nth-child(1),.pixel-hero[data-phase="2"] .pixel-progress i:nth-child(2),.pixel-hero[data-phase="3"] .pixel-progress i:nth-child(2),.pixel-hero[data-phase="4"] .pixel-progress i:nth-child(3),.pixel-hero[data-phase="5"] .pixel-progress i:nth-child(3){background:#8de7c0}
+.pixel-explanation{display:none;margin-top:13px;grid-template-columns:1fr 1fr;gap:9px}.pixel-explanation>span{font-size:10px;color:#d5cce1;padding:8px;border:1px solid #ccb8dc35}.pixel-explanation b{display:block;color:#fff;font-size:19px}.pixel-explanation p{grid-column:1/-1;font-size:11px!important;margin:0;color:#d5cce1;line-height:1.5}
+.pixel-hero[data-phase="4"] .pixel-explanation,.pixel-hero[data-phase="5"] .pixel-explanation{display:grid}
+@media(min-width:1600px){.hero.pixel-hero{min-height:860px}}
+@media(max-width:1000px) and (min-width:761px){.pixel-content{width:52%}.pixel-content h1{font-size:48px}.pixel-story{width:38%;right:24px}.pixel-thought{right:5%;max-width:205px}}
+@media(max-width:760px){.hero.pixel-hero{min-height:1130px;padding:94px 24px 500px}.pixel-content{width:100%;max-width:560px;margin:0 auto}.pixel-content h1{font-size:clamp(38px,8.5vw,56px);max-width:520px}.pixel-content p{font-size:15px}.pixel-content .actions{margin-top:23px;gap:9px}.pixel-content .btn{font-size:13px;padding:12px 16px}.pixel-controls{top:23px;left:24px;right:24px}.pixel-controls>span{font-size:7px;letter-spacing:1px}.pixel-shade{background:linear-gradient(180deg,#211b38fa 0%,#211b38ef 30%,#211b38bf 43%,#211b3815 62%,#211b3822 80%,#211b38c7 100%)}.pixel-story{left:24px;right:24px;bottom:23px;width:auto;padding:13px 16px}.pixel-story h3{font-size:16px}.pixel-story>p{font-size:11px!important}.pixel-thought{top:54%;right:9%;padding:10px 13px;max-width:210px}.pixel-thought strong{font-size:18px}.pixel-explanation{gap:7px;margin-top:8px}.pixel-explanation>span{padding:5px 8px}.pixel-explanation b{font-size:16px}.pixel-note{font-size:7px;margin-top:8px}}
+@media(max-width:400px){.hero.pixel-hero{min-height:1190px;padding-left:20px;padding-right:20px}.pixel-controls{left:20px;right:20px}.pixel-content h1{font-size:38px}.pixel-thought{top:57%;right:7%}.pixel-story{left:20px;right:20px}}
+@media(prefers-reduced-motion:reduce){.pixel-thought{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#principal">Pular para o conteúdo</a>
 <header class="header"><nav class="wrap" aria-label="Navegação principal"><a class="brand" href="#" aria-label="Sakuena, início">⌁ sakuena<b>.</b><small>BY DT2 CORE</small></a><div class="navlinks"><a class="desktoplink" href="#como-funciona">A solução</a><a class="desktoplink" href="#aplicacoes">Onde aplicar</a><a class="desktoplink" href="#economia">Impacto financeiro</a><a class="btn" href="#contato">Conversar sobre um piloto ↗</a></div></nav></header>
 <main id="principal" class="wrap">
-<section class="hero"><div><span class="eyebrow">Inteligência preventiva de atendimento</span><h1>Antes da reclamação, <span class="accent">existe um sinal.</span></h1><p>A Sakuena utiliza inteligência artificial para analisar históricos de faturas, identificar alterações relevantes no consumo e no faturamento e antecipar possíveis dúvidas e insatisfações. Mais contexto para <strong style="color:var(--white)">esclarecer antes que o cliente precise entrar em contato.</strong></p><div class="actions"><a class="btn" href="#contato">Converse sobre um piloto <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#como-funciona">Conheça a solução</a></div><div class="caption">Energia elétrica · Telefonia · Planos de saúde</div></div>
-<div class="flow-visual story-visual" id="flowvisual" data-phase="0" data-renderer="static">
-<div class="flow-top"><span>UMA FATURA. UMA EXPLICAÇÃO. UM DIA MAIS TRANQUILO.</span><button type="button" id="flowpause" aria-label="Pausar animação" aria-pressed="false">Ⅱ Pausar</button></div>
-<div class="story-stage" id="flowscene" role="img" aria-label="Cena ilustrativa: uma empresa emite uma fatura. Na praça, um cliente recebe a conta e fica preocupado. Antes de ligar, recebe um esclarecimento pelo WhatsApp e sorri.">
-<svg class="game-scene" viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs>
-<linearGradient id="sky2d" x2="0" y2="1"><stop stop-color="#81b9dd"/><stop offset="1" stop-color="#deedf1"/></linearGradient>
-<linearGradient id="grass2d" x2="0" y2="1"><stop stop-color="#a4cba1"/><stop offset="1" stop-color="#6a9f86"/></linearGradient>
-<linearGradient id="coat2d" x2=".8" y2="1"><stop stop-color="#8d76bd"/><stop offset="1" stop-color="#594979"/></linearGradient>
-<linearGradient id="glass2d" x2="1" y2="1"><stop stop-color="#b5dfdf"/><stop offset="1" stop-color="#6596ad"/></linearGradient>
-<filter id="paperShadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#254646" flood-opacity=".16"/></filter>
-<g id="tree2d"><path d="M-8 8 0-113 10 8" fill="#7d6960" stroke="#53685e" stroke-width="3"/><path d="m0-52-23-32m24 13 23-30" fill="none" stroke="#7d6960" stroke-width="9" stroke-linecap="round"/><path d="M-39-73C-74-91-54-132-29-131-39-164 7-180 24-153 53-162 76-127 55-105 76-77 39-52 20-69 2-47-28-49-39-73Z" fill="#538f7d" stroke="#47796e" stroke-width="3"/><path d="M-34-122c-13-22 20-40 36-24 17-10 40 7 31 24-20-13-43-4-67 0" fill="#80b09a" opacity=".8"/><path d="M-42-91c21 12 39 10 55-3" fill="none" stroke="#a5c8a8" stroke-width="5" stroke-linecap="round" opacity=".45"/></g>
-<g id="bush2d"><path d="M-35 0C-48-20-23-36-12-25-7-45 22-44 27-24 50-25 52-2 35 0Z" fill="#5c937b" stroke="#4c816d" stroke-width="2"/><path d="M-19-19q12-17 26-6" fill="none" stroke="#9ec5a1" stroke-width="4" stroke-linecap="round"/></g>
-<g id="flower2d"><path d="M0 0v-17m0 9-6-4" stroke="#5b8869" stroke-width="2"/><circle cy="-20" r="5" fill="#eac2aa"/><circle cy="-20" r="2" fill="#f9e1a0"/></g>
-<g id="bird2d" fill="none" stroke="#56778b" stroke-width="2.5" stroke-linecap="round"><path class="bird-wing" d="M-10 0Q-5-8 0 0Q5-8 10 0"/></g>
-</defs>
-<rect width="640" height="440" fill="url(#sky2d)"/>
-<circle cx="540" cy="88" r="35" fill="#fff3cb" opacity=".55"/><circle cx="540" cy="88" r="49" fill="#fff6d9" opacity=".13"/>
-<g class="cloud-layer" fill="#fff" opacity=".78"><path d="M63 84c-15-20 19-41 33-24 10-25 51-21 53 5 26-9 42 17 25 23H69Z"/><path d="M310 65c-9-15 14-28 24-18 9-19 37-15 39 1 20-3 29 14 16 19Z"/></g>
-<path d="M0 225Q61 187 125 221T277 208T443 215T640 198V320H0Z" fill="#a7c7bb" opacity=".8"/>
-<g fill="#9bb5b7" opacity=".42"><path d="M245 231v-89h25v89m9 0V124h31v107m7 0v-72h24v72m10 0V137h30v94m8 0v-57h23v57"/></g>
-<path d="M0 258Q120 223 285 250T640 236V440H0Z" fill="url(#grass2d)"/>
-<path d="M0 355Q170 275 640 327V378Q181 312 0 414Z" fill="#e7dcc3"/>
-<path d="M0 361Q170 281 640 333M0 405Q181 307 640 372" fill="none" stroke="#c7bfa9" stroke-width="2"/>
-<g stroke="#c9c2af" stroke-width="1" opacity=".65"><path d="m55 342 26 34m57-59 26 31m60-40 17 28m71-27 8 27m73-22 1 26m79-17-7 27m82-17-11 29"/></g>
-<g class="far-trees"><use href="#tree2d" transform="translate(288 272) scale(.66)"/><use href="#tree2d" transform="translate(607 279) scale(.86)"/></g>
-<g filter="url(#paperShadow)" stroke="#52687c" stroke-width="2" stroke-linejoin="round">
-<path d="m48 139 110-21 69 20v151l-69 19-110-20Z" fill="#dbe3e5"/>
-<path d="m158 118 69 20v151l-69 19Z" fill="#b9cad3"/>
-<path d="m42 138 116-24 75 23v12l-75-20-116 23Z" fill="#6b6583"/>
-<g fill="url(#glass2d)"><path d="m62 167 24-5v32l-24 5Zm39-8 24-5v32l-24 5Zm39-8 12-2v32l-12 2Zm-78 64 24-5v32l-24 5Zm39-8 24-5v32l-24 5Zm71-50 18 5v32l-18-5Zm29 9 15 4v32l-15-4Zm-29 42 18 5v32l-18-5Zm29 9 15 4v32l-15-4Z"/></g>
-<path d="m132 255 21-4v53l-21-4Z" fill="#5b7182"/><path d="m127 254 31-7 12 6-37 8Z" fill="#7a718e"/>
-<path d="m43 288 115 20 74-20v9l-74 21-115-22Z" fill="#9caeb6"/>
-<path d="m67 145 70-14v16l-70 14Z" fill="#f6f2e8" stroke="none"/>
-<text x="75" y="152" transform="rotate(-11 75 152)" font-size="8" fill="#5d5175" stroke="none" font-family="sans-serif" font-weight="700">OPERADORA</text>
-</g>
-<use href="#bush2d" transform="translate(70 307) scale(.7)"/><use href="#bush2d" transform="translate(253 290) scale(.75)"/>
-<g class="pedestrian pedestrian-one" transform="translate(260 291)" stroke="#536c70" stroke-width="2" stroke-linecap="round">
-<ellipse cy="1" rx="11" ry="3" fill="#486e64" opacity=".14" stroke="none"/><path class="walk-leg" d="m-3-20-4 18m10-18 4 18" stroke="#596779" stroke-width="5"/><path d="M-7-47q7-6 14 0l2 26h-18Z" fill="#c68c87"/><path d="m-7-43-7 17m22-17 6 17" fill="none" stroke="#d9a889" stroke-width="4"/><circle cy="-58" r="8" fill="#e3b69b"/><path d="M-8-61q1-11 12-6l4 7" fill="#6d584d" stroke="none"/>
-</g>
-<g class="pedestrian pedestrian-two" transform="translate(569 303)" stroke="#536c70" stroke-width="2" stroke-linecap="round">
-<ellipse cy="1" rx="11" ry="3" fill="#486e64" opacity=".14" stroke="none"/><path class="walk-leg" d="m-3-20-4 18m10-18 4 18" stroke="#596779" stroke-width="5"/><path d="M-7-47q7-6 14 0l2 26h-18Z" fill="#d8b776"/><path d="m-7-43-7 17m22-17 6 17" fill="none" stroke="#d9a889" stroke-width="4"/><circle cy="-58" r="8" fill="#e3b69b"/><path d="M-8-61q1-11 12-6l4 7" fill="#6d584d" stroke="none"/>
-</g>
-<g class="bench2d" stroke="#6b655c" stroke-width="3" stroke-linejoin="round">
-<ellipse cx="438" cy="377" rx="107" ry="15" fill="#3e6f63" opacity=".16" stroke="none"/>
-<path d="m350 270 168 3v15l-168-3Zm0 22 168 3v15l-168-3Z" fill="#ba8e68"/>
-<path d="m348 316 171 3 10 15-188-3Z" fill="#c59b74"/>
-<path d="m357 333-3 40m157-38 4 38m-156-103v46m147-44v46" fill="none" stroke="#4c6666" stroke-width="7"/>
-<path d="m356 276 154 3m-154 19 154 3m-162 24 167 3" stroke="#dfbb8c" stroke-width="2"/>
-</g>
-<g id="customer2d" class="customer2d" stroke="#4f4b5c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-<g class="customer-body">
-<path d="M414 306q-9 8-10 25l-6 35 16 3 13-40 18-2 7 39 16-2-5-52Z" fill="#46566f"/>
-<path d="m399 362-9 12q-3 6 5 7h22l1-15m33-3 2 14h26q5-6-11-13" fill="#eee9dc"/>
-<path d="m401 377 15 1m39-4 18 1" stroke="#b5b7b5" stroke-width="2"/>
-<path d="M413 257q21-13 40 1l11 55q-31 12-57-1Z" fill="url(#coat2d)"/>
-<path d="m424 257 10 16 12-16" fill="#c4b2d7" stroke-width="2"/>
-<path d="M425 247v13q10 10 19-1v-13" fill="#e6b296"/>
-<path d="m411 267-12 25 25 6 5-10-17-3 10-15" fill="#9a83bd"/>
-<path d="m423 286 12 1 3 10-15 1" fill="#edbea1"/>
-<g class="calling-arm"><path d="m452 267 11 22-18 10-5-10 10-5-7-11" fill="#8d76b0"/><path d="m447 287-11-3-5 9 14 7" fill="#edbea1"/></g>
-</g>
-<g class="customer-head">
-<ellipse cx="402" cy="222" rx="6" ry="9" fill="#dba385"/><ellipse cx="466" cy="222" rx="6" ry="9" fill="#dba385"/>
-<path d="M402 211q0-35 32-35t32 35v17q-3 31-32 32-29-2-32-32Z" fill="#edbea1"/>
-<path d="M400 214q-9-38 16-44 7-19 28-9 16-4 25 14 11 15-1 40l-6-19q-23 6-35-7-6 16-22 15Z" fill="#514451"/>
-<path d="M410 183q14-15 32-10" fill="none" stroke="#776174" stroke-width="4"/>
-<path d="m433 222-3 11 7 1" fill="none" stroke="#c48f77" stroke-width="2"/>
-<ellipse cx="414" cy="237" rx="6" ry="3" fill="#e5a18b" opacity=".6" stroke="none"/><ellipse cx="454" cy="237" rx="6" ry="3" fill="#e5a18b" opacity=".6" stroke="none"/>
-<g class="face-neutral"><path d="m412 213 11-1m22 0 11 1" fill="none" stroke-width="3"/><ellipse cx="418" cy="222" rx="2.5" ry="4" fill="#43394c" stroke="none"/><ellipse cx="450" cy="222" rx="2.5" ry="4" fill="#43394c" stroke="none"/><path d="M426 244q8 5 16 0" fill="none"/></g>
-<g class="face-worried"><path d="m410 214 14-5m20 0 14 5" fill="none" stroke-width="3.6"/><ellipse cx="418" cy="223" rx="3" ry="5" fill="#43394c" stroke="none"/><ellipse cx="450" cy="223" rx="3" ry="5" fill="#43394c" stroke="none"/><path d="M425 246q9-9 18 0" fill="none" stroke-width="3"/><path d="M474 210q9 12 0 14-8-2 0-14" fill="#95cddf" stroke="#5d9ab4" stroke-width="1.5"/></g>
-<g class="face-happy"><path d="M411 211q7-5 14-1m18 0q7-4 14 1M412 223q6-8 12 0m20 0q6-8 12 0" fill="none" stroke-width="3"/><path d="M423 239h22q-2 15-11 15t-11-15Z" fill="#a4656e"/><path d="M426 240h16v5h-16Z" fill="#fff4df" stroke="none"/></g>
-</g>
-<g class="phone2d"><rect x="427" y="270" width="23" height="37" rx="4" fill="#3a3b50"/><rect x="430" y="274" width="17" height="26" rx="1" fill="#d0eee4" stroke="none"/><path d="M434 281h9m-9 4h9m-9 4h6" stroke="#70a495" stroke-width="1.5"/><circle cx="439" cy="303" r="1" fill="#c7c0dc" stroke="none"/></g>
-</g>
-<g class="foreground-plants"><use href="#tree2d" transform="translate(25 375) scale(.83)"/><use href="#bush2d" transform="translate(604 388) scale(1.3)"/><use href="#flower2d" transform="translate(324 389)"/><use href="#flower2d" transform="translate(300 398) scale(.8)"/><use href="#flower2d" transform="translate(553 400)"/><use href="#flower2d" transform="translate(579 408) scale(.85)"/><path d="m80 429 3-15 4 14 4-20 4 19m116-24 4-15 3 14 4-18 3 18m125 24 4-15 3 14 4-18 3 18" fill="none" stroke="#4c826c" stroke-width="3" stroke-linecap="round"/></g>
-<use class="bird bird-a" href="#bird2d" x="244" y="97"/><use class="bird bird-b" href="#bird2d" x="432" y="124"/><use class="bird bird-c" href="#bird2d" x="472" y="88" transform="scale(.8)"/>
-<path id="invoice-route2d" d="M172 172C216 125 275 134 302 196S377 189 438 272" fill="none" stroke="#8f80b0" stroke-width="2" stroke-dasharray="3 7" opacity=".45"/>
-<path id="message-route2d" d="M302 196C355 150 401 167 438 272" fill="none" stroke="none"/>
-<g class="analysis2d" transform="translate(302 196)" filter="url(#paperShadow)"><circle class="analysis-ring" r="30" fill="#f6f1ff" fill-opacity=".6" stroke="#b1a0ce" stroke-width="1.5"/><rect x="-20" y="-20" width="40" height="40" rx="12" fill="#79659d" stroke="#625185" stroke-width="2"/><path d="m-12-9 7 4-7 5m24-9-7 4 7 5m-15 8 6-23" fill="none" stroke="#c5f2df" stroke-width="2.5" stroke-linecap="round"/><text y="49" text-anchor="middle" fill="#4b5265" font-size="9" font-family="sans-serif" font-weight="700" letter-spacing="1">SAKUENA</text></g>
-<g id="invoice2d" filter="url(#paperShadow)" stroke-linejoin="round"><path d="M-17-24h27l8 8v39h-35Z" fill="#fffcf0" stroke="#a48fba" stroke-width="1.6"/><path d="M10-24v9h8" fill="#e2d8ec" stroke="#a48fba" stroke-width="1.4"/><path d="M-9-10H9M-9-4H9M-9 2H5" stroke="#a599b5" stroke-width="2"/><text x="-10" y="15" font-size="8" fill="#6a5788" font-family="sans-serif" font-weight="700">R$ 300</text></g>
-<g id="message2d" filter="url(#paperShadow)"><rect x="-22" y="-17" width="44" height="34" rx="10" fill="#38a879" stroke="#267d5c" stroke-width="2"/><path d="m-12 15-5 9 14-7" fill="#38a879"/><path d="m-9 0 6 6L10-7" fill="none" stroke="#fff9ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-</svg>
-<div class="story-scene-label company-label">OPERADORA</div><div class="story-scene-label park-label">O DIA DO CLIENTE</div>
-<div class="thought" id="storythought">“Por que minha conta aumentou?”<span id="thoughtsub">Estou pensando em ligar…</span></div>
-<div class="story-notification" id="storynotification"><span class="whatsapp-dot" aria-hidden="true">✓</span><div><small>WHATSAPP · EXEMPLO ILUSTRATIVO</small><strong>Sua fatura, explicada.</strong><span>Uma mensagem chegou antes da ligação.</span></div></div>
+<section class="hero pixel-hero" id="flowvisual" data-phase="0" data-renderer="pixel-art">
+<div class="pixel-background" id="flowscene" role="img" aria-label="Animação em pixel art: na praça, um cliente recebe uma fatura maior, fica preocupado e recebe uma explicação preventiva antes de ligar para a operadora."><canvas id="pixelcanvas" aria-hidden="true"></canvas></div>
+<div class="pixel-shade" aria-hidden="true"></div>
+<div class="pixel-content"><div><span class="eyebrow">Inteligência preventiva de atendimento</span><h1>Antes da reclamação, <span class="accent">existe um sinal.</span></h1><p>A Sakuena utiliza inteligência artificial para analisar históricos de faturas, identificar alterações relevantes no consumo e no faturamento e antecipar possíveis dúvidas e insatisfações. Mais contexto para <strong style="color:var(--white)">esclarecer antes que o cliente precise entrar em contato.</strong></p><div class="actions"><a class="btn" href="#contato">Converse sobre um piloto <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#como-funciona">Conheça a solução</a></div><div class="caption">Energia elétrica · Telefonia · Planos de saúde</div></div>
 </div>
-<div class="story-timeline" aria-label="Etapas da história"><span data-story-step="0">01 <b>Fatura emitida</b></span><span data-story-step="1">02 <b>Surge a dúvida</b></span><span data-story-step="2">03 <b>Chega a explicação</b></span></div>
-<div class="flow-description"><span class="flow-kicker" id="flowkicker">A ROTINA SEGUE</span><h3 id="flowtitle">Um dia tranquilo. Uma nova fatura.</h3><p id="flowcopy">Enquanto o cliente aproveita a praça, a operadora prepara a cobrança.</p></div>
-<div class="client-message story-message"><div class="message-symbol" aria-hidden="true">✓</div><div><small>EXEMPLO DE ESCLARECIMENTO PREVENTIVO</small><strong>Vamos entender sua fatura?</strong><dl class="bill-comparison"><div><dt>Mês anterior · 100 kWh</dt><dd>R$ 200,00</dd></div><div><dt>Este mês · 150 kWh</dt><dd>R$ 300,00</dd></div></dl><div class="bill-delta"><span>Diferença</span><strong>+ R$ 100,00 <em>(+50%)</em></strong></div><p class="bill-guidance">Neste exemplo simplificado, o consumo cresceu 50% e o valor por kWh permaneceu igual. Isso explica a mudança no total.</p><span class="bill-example">Valores e composição fictícios. Não representam uma tarifa real.</span></div></div>
-<div class="flow-foot">História ilustrativa · Nenhuma cobrança ou mensagem real é enviada</div></div></section>
+<div class="pixel-controls"><span>UMA HISTÓRIA SOBRE AGIR ANTES</span><button type="button" id="flowpause" aria-label="Pausar animação" aria-pressed="false">Ⅱ Pausar</button></div>
+<div class="pixel-thought" id="pixelthought"><small>UMA DÚVIDA NA FATURA</small><strong>R$ 200 → R$ 300</strong><span>“Por que minha conta aumentou?”</span></div>
+<div class="pixel-story" aria-label="História ilustrativa"><div class="pixel-progress" aria-hidden="true"><i></i><i></i><i></i></div><small id="flowkicker">A ROTINA SEGUE</small><h3 id="flowtitle">Um dia tranquilo. Uma nova fatura.</h3><p id="flowcopy">A operadora prepara a cobrança. A Sakuena já começa a analisar.</p><div class="pixel-explanation"><span>Mês anterior <b>R$ 200</b></span><span>Este mês <b>R$ 300</b></span><p>Consumo: 100 → 150 kWh (+50%). Neste exemplo, o valor por kWh permaneceu igual.</p></div><span class="pixel-note">História e valores ilustrativos · Nenhuma mensagem real é enviada</span></div>
+</section>
 <div class="sectorstrip" aria-label="Proposta da Sakuena"><span>MENOS SURPRESAS. MAIS CONTEXTO.</span><strong>Entender o que mudou</strong><strong>Priorizar onde investigar</strong><strong>Orientar o próximo passo</strong></div>
 <section id="solucao" class="ambient-section"><div class="sectionhead"><div><span class="eyebrow">O desafio</span><h2>Antecipe dúvidas. Evite reclamações. <span class="accent">Reduza custos de atendimento.</span></h2></div><p>Uma cobrança inesperada pode gerar dúvidas, insatisfação e até a perda de um cliente. Muitas dessas situações podem ser identificadas antes mesmo que o consumidor procure atendimento.</p></div><p class="intro">A Sakuena transforma dados de faturamento em inteligência para que sua empresa possa agir preventivamente.</p><div class="grid3"><article class="card problem"><span class="number">01 / IDENTIFIQUE ANTES</span><h3>Reconheça situações que podem gerar reclamações.</h3><p>A Sakuena analisa o histórico de faturamento de cada cliente e identifica alterações relevantes, comportamentos fora do padrão e possíveis inconsistências que merecem atenção.</p></article><article class="card problem"><span class="number">02 / ENTENDA AS CAUSAS</span><h3>Saiba o que mudou e por quê.</h3><p>Com inteligência artificial, a Sakuena cruza informações, interpreta as variações de faturamento, identifica suas possíveis causas e classifica situações que exigem atenção.</p></article><article class="card problem"><span class="number">03 / AJA PREVENTIVAMENTE</span><h3>Ofereça respostas antes que surjam as perguntas.</h3><p>Antecipe esclarecimentos personalizados, encaminhe possíveis inconsistências para investigação e reduza a necessidade de o consumidor procurar seus canais de atendimento.</p></article></div><div class="statement"><strong>A Sakuena transforma dados que sua empresa já possui em oportunidades para reduzir custos, prevenir reclamações e melhorar a experiência dos seus clientes.</strong></div></section>
 <section id="como-funciona" class="ambient-section"><div class="sectionhead"><div><span class="eyebrow">A solução</span><h2>Inteligência que transforma faturamento em prevenção.</h2></div><p>A Sakuena utiliza inteligência artificial para analisar dados de faturamento, compreender alterações, identificar possíveis inconsistências e antecipar situações que podem gerar dúvidas, reclamações e insatisfação.</p></div><div class="flow"><article><span class="number">01 / CONECTAR</span><h3>Aproveite os dados que sua empresa já possui.</h3><p>Integre históricos de faturamento, consumo, cobranças, alterações contratuais e outros eventos relevantes para compreender a realidade de cada cliente.</p></article><article><span class="number">02 / COMPREENDER</span><h3>Descubra o que mudou e por quê.</h3><p>A inteligência artificial analisa o histórico de cada cliente, identifica alterações fora do padrão e interpreta as possíveis causas das variações no faturamento.</p></article><article><span class="number">03 / ANTECIPAR</span><h3>Identifique possíveis demandas antes que elas aconteçam.</h3><p>Reconheça e classifique situações com potencial de gerar dúvidas, reclamações ou insatisfação, priorizando aquelas que realmente merecem atenção.</p></article><article><span class="number">04 / AGIR</span><h3>Transforme inteligência em atendimento preventivo.</h3><p>Ofereça esclarecimentos personalizados, investigue possíveis inconsistências e atue preventivamente, antes que o cliente precise procurar atendimento.</p></article></div><div class="statement"><span class="eyebrow">Inteligência artificial aplicada ao negócio</span><p style="color:var(--white);margin:14px 0 0"><strong>Mais do que analisar dados, a Sakuena transforma informações em oportunidades para reduzir custos operacionais, prevenir reclamações e fortalecer o relacionamento com seus clientes.</strong></p></div></section>
@@ -481,39 +425,119 @@ calculateSavings();
 
 <script>
 (()=>{
-const visual=document.getElementById('flowvisual'),host=document.getElementById('flowscene'),toggle=document.getElementById('flowpause');
+'use strict';
+const hero=document.getElementById('flowvisual'),canvas=document.getElementById('pixelcanvas'),button=document.getElementById('flowpause'),ctx=canvas.getContext('2d',{alpha:false});
+if(!ctx){button.hidden=true;return;}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const invoice=document.getElementById('invoice2d'),message=document.getElementById('message2d');
-const route=document.getElementById('invoice-route2d'),messageRoute=document.getElementById('message-route2d');
-const routeLength=route.getTotalLength(),messageLength=messageRoute.getTotalLength();
-const titles=[
-['A ROTINA SEGUE','Um dia tranquilo. Uma nova fatura.','Enquanto o cliente aproveita a praça, a operadora prepara a cobrança.'],
-['ANÁLISE PREVENTIVA','A fatura ganha contexto.','A Sakuena conecta histórico, consumo e valores para preparar um esclarecimento.'],
-['A DÚVIDA APARECE','“Por que minha conta aumentou?”','O cliente compara os valores no celular. A diferença provoca dúvida e preocupação.'],
-['ANTES DA LIGAÇÃO','Ele pensa em procurar a operadora.','O celular já está na mão. Mas o esclarecimento está a caminho.'],
-['UMA MENSAGEM NO MOMENTO CERTO','A explicação chega pelo WhatsApp.','Antes de ligar, ele recebe a comparação das faturas e entende o que mudou.'],
-['MAIS CLAREZA. MENOS PREOCUPAÇÃO.','Ele entende, relaxa e sorri.','Nesta história ilustrativa, a informação antecipada resolve a dúvida antes da ligação.']
+let paused=reduced.matches,visible=true,time=paused?18:0,last=0,frame=0,phase=-1,W=480,H=240,mobile=false;
+const ink='#272a3b',skin='#e6aa79',lightSkin='#f4c694',hair='#783d35',hairLight='#b5633e';
+const captions=[
+['A ROTINA SEGUE','Um dia tranquilo. Uma nova fatura.','A operadora prepara a cobrança. A Sakuena já começa a analisar.'],
+['ANÁLISE PREVENTIVA','A fatura ganha contexto.','Histórico, consumo e valores se conectam para explicar o que mudou.'],
+['A DÚVIDA APARECE','“Por que minha conta aumentou?”','O cliente vê a diferença no celular e fica preocupado.'],
+['ANTES DA LIGAÇÃO','Ele pensa em ligar.','A dúvida ainda está ali. Mas a explicação já está a caminho.'],
+['ESCLARECIMENTO PREVENTIVO','Uma mensagem antes da ligação.','Pelo WhatsApp, ele recebe uma explicação clara sobre a diferença.'],
+['MAIS CLAREZA. MENOS PREOCUPAÇÃO.','Ele entende, relaxa e sorri.','Nesta história, a informação antecipada resolve a dúvida antes do atendimento.']
 ];
-let paused=reduced.matches,visible=true,time=reduced.matches?18:0,last=0,raf=0,phase=-1;
 function phaseAt(t){const c=t%20;return c<1.4?0:c<3?1:c<7?2:c<10?3:c<15?4:5;}
-const clamp=x=>Math.max(0,Math.min(1,x));
-function move(el,path,length,u){const pt=path.getPointAtLength(length*clamp(u));el.setAttribute('transform','translate('+pt.x+' '+pt.y+')');}
-function paint(){
-const c=time%20,p=phaseAt(time);
-if(p!==phase){phase=p;visual.dataset.phase=String(p);document.getElementById('flowkicker').textContent=titles[p][0];document.getElementById('flowtitle').textContent=titles[p][1];document.getElementById('flowcopy').textContent=titles[p][2];document.getElementById('thoughtsub').textContent=p===3?'Vou ligar para entender…':'Mês passado: R$ 200. Agora: R$ 300.';}
-invoice.style.display=c>=.25&&c<3.5?'':'none';move(invoice,route,routeLength,(c-.25)/2.8);
-message.style.display=c>=9.3&&c<11.1?'':'none';move(message,messageRoute,messageLength,(c-9.3)/1.6);
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h));}
+function line(x,y,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,Math.round(y)+.5);ctx.lineTo(Math.round(x2)+.5,Math.round(y2)+.5);ctx.stroke();}
+function text(str,x,y,color,size=4){ctx.fillStyle=color;ctx.font='bold '+size+'px monospace';ctx.fillText(str,Math.round(x),Math.round(y));}
+function cloud(x,y,s=1){ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(s,s);rect(0,4,29,5,'#dbe9e9');rect(4,0,9,9,'#f4eee2');rect(12,-3,10,12,'#f4eee2');rect(22,2,9,7,'#f4eee2');rect(0,5,4,3,'#f4eee2');ctx.restore();}
+function tree(x,y,s=1){
+ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(s,s);
+rect(-3,-40,6,42,ink);rect(-1,-36,3,36,'#80644d');rect(2,-25,7,3,ink);
+rect(-20,-55,40,19,ink);rect(-25,-48,50,14,ink);rect(-15,-64,30,14,ink);rect(-8,-69,16,8,ink);
+rect(-18,-54,36,18,'#3d7664');rect(-23,-47,46,11,'#3d7664');rect(-13,-62,26,11,'#548e6c');rect(-6,-67,12,7,'#6ba576');
+rect(-18,-50,13,5,'#6ba576');rect(-9,-58,16,5,'#85b382');rect(4,-45,17,5,'#2f635b');rect(-12,-37,18,4,'#2f635b');
+ctx.restore();
 }
-function sync(){visual.dataset.paused=String(paused);toggle.textContent=paused?'▶ Reproduzir':'Ⅱ Pausar';toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Reproduzir animação':'Pausar animação');}
-function tick(now){raf=0;if(paused||!visible||document.hidden){last=0;return;}if(last)time+=Math.min((now-last)/1000,.5);last=now;paint();raf=requestAnimationFrame(tick);}
-function run(){if(!raf&&!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick);}
-function stop(){cancelAnimationFrame(raf);raf=0;last=0;}
-toggle.addEventListener('click',()=>{paused=!paused;sync();stop();run();});
+function shrub(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);rect(-11,-7,22,8,ink);rect(-7,-11,14,5,ink);rect(-10,-6,20,6,'#427c62');rect(-6,-10,12,6,'#5d986f');rect(-8,-4,6,2,'#90b07d');ctx.restore();}
+function building(x,y){
+rect(x-3,y-71,49,5,ink);rect(x,y-66,43,65,ink);rect(x+3,y-64,37,60,'#d6d4c9');rect(x+28,y-64,12,60,'#abaeb2');
+rect(x-4,y-73,51,3,'#72627f');rect(x+1,y-69,42,2,'#9987a1');
+for(let i=0;i<3;i++)for(let j=0;j<3;j++){rect(x+6+i*10,y-54+j*14,7,10,ink);rect(x+7+i*10,y-53+j*14,5,7,'#6898ac');rect(x+7+i*10,y-53+j*14,2,3,'#a7cecd');}
+rect(x+17,y-16,10,16,ink);rect(x+19,y-14,6,13,'#64677f');rect(x+24,y-8,1,2,'#eed7a2');
+rect(x-3,y-1,50,3,'#727584');rect(x-7,y+2,58,2,'#b2b6ae');
+rect(x+4,y-64,30,6,'#f3e7ce');text('OPERADORA',x+6,y-59,'#5a526d',4);
+}
+function bench(x,y){
+rect(x-35,y+1,77,4,'#31574f');
+rect(x-33,y-30,74,5,ink);rect(x-33,y-23,74,5,ink);rect(x-33,y-16,74,5,ink);
+rect(x-31,y-29,70,3,'#b98553');rect(x-31,y-22,70,3,'#c3955e');rect(x-31,y-15,70,3,'#b98553');
+rect(x-34,y-9,79,4,ink);rect(x-32,y-8,75,2,'#d5a970');rect(x-30,y-5,4,14,ink);rect(x+34,y-5,4,14,ink);
+rect(x-29,y+6,2,3,'#616975');rect(x+35,y+6,2,3,'#616975');
+}
+function character(x,y,p,t){
+ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(2,2);
+// Pixel silhouette; poses change in discrete frames, as in a sprite game.
+const worry=p===2||p===3,smile=p>=4,bob=!paused&&p===5?Math.floor(Math.sin(t*3)*.6):0;
+rect(-9,-3,23,3,'#36594f');
+// Seated trousers and boots.
+rect(-6,-13,15,5,ink);rect(-7,-10,6,11,ink);rect(3,-10,6,10,ink);
+rect(-5,-11,4,10,'#604f55');rect(4,-9,3,8,'#775f57');rect(-7,-1,8,4,ink);rect(3,-1,9,4,ink);
+rect(-5,0,6,2,'#b1a18a');rect(5,0,6,2,'#b1a18a');rect(-5,-10,3,3,'#8e7664');
+// Shirt, arms, neck.
+rect(-8,-27+bob,17,16,ink);rect(-6,-26+bob,13,14,'#31577c');rect(-5,-25+bob,4,11,'#4c7da0');rect(3,-23+bob,3,10,'#264560');
+rect(-2,-30+bob,6,6,ink);rect(-1,-29+bob,4,4,skin);rect(-3,-25+bob,2,2,'#94b3bb');
+rect(-10,-24,5,11,ink);rect(-9,-22,3,5,'#4c7da0');rect(-8,-17,6,4,ink);rect(-7,-16,5,2,skin);
+if(p===3){rect(7,-31,5,13,ink);rect(8,-29,3,9,skin);rect(9,-35,5,9,ink);rect(10,-34,3,6,'#91c9bc');}
+else{rect(6,-24,6,9,ink);rect(7,-22,3,6,'#31577c');rect(1,-18,10,4,ink);rect(2,-17,7,2,skin);rect(-1,-24,5,9,ink);rect(0,-23,3,6,smile?'#80d6b0':'#bed8ce');}
+// Head, thick contours, stepped hair and facial pixels.
+ctx.translate(worry?-1:0,worry?1:bob);
+rect(-8,-47,16,19,ink);rect(-10,-43,20,12,ink);rect(-6,-50,13,5,ink);
+rect(-6,-44,13,13,skin);rect(-7,-40,15,9,skin);rect(-4,-43,10,11,lightSkin);rect(-3,-31,7,3,skin);
+rect(-9,-44,4,12,hair);rect(-7,-48,13,8,hair);rect(-3,-49,9,4,hairLight);rect(5,-46,5,6,ink);rect(4,-45,5,4,hairLight);
+rect(-7,-45,4,6,'#a35336');rect(-3,-46,7,3,'#c17945');rect(-3,-43,6,3,hair);rect(5,-41,3,2,hair);
+rect(-9,-35,3,4,skin);rect(-8,-35,1,2,'#bf7d5c');
+if(worry){rect(-3,-39,3,1,ink);rect(3,-40,3,1,ink);rect(-2,-37,2,3,ink);rect(4,-37,2,3,ink);rect(0,-32,4,1,ink);rect(-1,-31,1,1,ink);rect(4,-31,1,1,ink);rect(10,-41,1,2,'#c4e8ed');rect(9,-39,2,2,'#78bdcd');}
+else if(smile){rect(-3,-38,3,1,ink);rect(-3,-37,1,1,ink);rect(3,-38,3,1,ink);rect(5,-37,1,1,ink);rect(-1,-33,6,2,ink);rect(0,-32,4,1,'#fff0d6');rect(0,-31,4,1,'#c87e69');rect(-4,-34,2,1,'#d88c72');rect(6,-34,2,1,'#d88c72');}
+else{rect(-3,-40,3,1,hair);rect(3,-40,3,1,hair);rect(-2,-38,2,3,ink);rect(4,-38,2,3,ink);rect(0,-32,4,1,'#93584b');}
+rect(2,-35,2,2,'#d5996e');ctx.restore();
+}
+function walker(x,y,t,color){
+ctx.save();ctx.translate(Math.round(x),Math.round(y));const step=Math.floor(t*3)%2;
+rect(-2,-16,5,8,ink);rect(-1,-15,3,6,color);rect(-3,-23,7,7,ink);rect(-2,-22,5,5,skin);rect(-2,-23,6,2,hair);
+rect(-2,-8,2,7,ink);rect(1,-8,2,7,ink);rect(step?-3:-2,-2,3,2,'#767888');rect(step?2:1,-2,3,2,'#767888');ctx.restore();
+}
+function bird(x,y,t){const flap=Math.floor(t*3)%2;rect(x,y,2,1,'#43596d');rect(x-2,y-(flap?1:2),2,1,'#43596d');rect(x+2,y-(flap?1:2),2,1,'#43596d');}
+function packet(x,y,message=false){rect(x-5,y-7,11,14,ink);rect(x-4,y-6,9,12,message?'#69c59d':'#f6e5c9');if(message){rect(x-2,y,2,2,'#234f48');rect(x,y-2,2,3,'#234f48');rect(x+2,y-4,2,3,'#234f48');}else{rect(x-2,y-3,5,1,'#a095a2');rect(x-2,y,5,1,'#a095a2');rect(x-2,y+3,3,1,'#a095a2');}}
+function point(a,b,u){return a+(b-a)*u;}
+function paint(){
+const c=time%20,p=phaseAt(time);if(p!==phase){phase=p;hero.dataset.phase=String(p);document.getElementById('flowkicker').textContent=captions[p][0];document.getElementById('flowtitle').textContent=captions[p][1];document.getElementById('flowcopy').textContent=captions[p][2];}
+ctx.imageSmoothingEnabled=false;
+const floor=mobile?H*.83:H*.76,personX=mobile?W*.72:W*.79,personY=floor+8,companyX=mobile?W*.1:W*.51,companyY=floor-15,aiX=mobile?W*.43:W*.65,aiY=floor-67;
+rect(0,0,W,H,'#91b9cd');rect(0,H*.33,W,H*.31,'#a7c9ce');rect(0,H*.56,W,H*.44,'#c1d3c3');
+rect(W*.86,H*.15,16,16,'#e9d6a0');rect(W*.86+3,H*.15-3,10,22,'#e9d6a0');
+for(let i=0;i<8;i++)cloud(((i*83+time*.6)%(W+60))-30,23+(i%3)*22,.8+(i%2)*.4);
+for(let i=0;i<18;i++){const bx=i*37;rect(bx,floor-56-(i%4)*8,20,60,'#91adb0');rect(bx+3,floor-51-(i%4)*8,3,3,'#bcd2cf');}
+rect(0,floor-15,W,H-floor+15,'#80a987');rect(0,floor+8,W,20,'#cabf9e');rect(0,floor+9,W,2,'#e0d1ad');rect(0,floor+28,W,2,'#527f69');rect(0,floor+30,W,H,'#6d9979');
+for(let i=0;i<Math.ceil(W/12);i++){rect(i*12,floor+16,7,1,'#b7ac91');rect(i*12+5,floor+24,4,1,'#b7ac91');}
+for(let i=0;i<9;i++){const tx=i*79-12;if(Math.abs(tx-personX)<47||Math.abs(tx-companyX)<35)continue;tree(tx,floor-12,.6+(i%3)*.15);}
+building(companyX,companyY);shrub(companyX-6,companyY+4,.8);shrub(companyX+48,companyY+4,.8);
+walker(companyX+57+Math.floor(Math.sin(time*.3)*11),floor+10,time,'#a87d87');walker(personX+49+Math.floor(Math.sin(time*.25)*9),floor+9,time+1,'#c6aa75');
+bench(personX,personY-7);character(personX,personY,p,time);
+for(let i=0;i<Math.ceil(W/23);i++){const fx=i*23+7,fy=floor+37+(i%4)*8;rect(fx,fy,1,4,'#426e56');rect(fx-1,fy,3,2,i%3?'#ddbb95':'#bfa4bc');rect(fx+8,fy+3,2,3,'#4c7d5f');}
+for(let i=0;i<4;i++)bird((W*.33+i*31+Math.floor(time*1.5))%W,H*.23+(i%3)*11,time+i);
+if(!mobile){tree(W-9,floor+39,1.25);shrub(W*.57,floor+47,1.1);}
+const pulse=Math.floor(time*4)%2;rect(aiX-10,aiY-10,22,22,ink);rect(aiX-8,aiY-8,18,18,'#8f76af');rect(aiX-5,aiY-5,12,12,'#5c4e7c');text('IA',aiX-3,aiY+3,'#bce3ce',6);
+if(p===1){rect(aiX-13-pulse,aiY-13-pulse,3,3,'#b7dfc8');rect(aiX+12+pulse,aiY+12+pulse,3,3,'#b7dfc8');}
+const companyPoint={x:companyX+25,y:companyY-40},phone={x:personX,y:personY-39};
+if(c>.2&&c<3.3){const u=Math.min(1,(c-.2)/3),mid=u<.5,u2=mid?u*2:(u-.5)*2;packet(point(mid?companyPoint.x:aiX,mid?aiX:phone.x,u2),point(mid?companyPoint.y:aiY,mid?aiY:phone.y,u2)-Math.sin(u2*Math.PI)*10);}
+if(c>=9.3&&c<11.1){const u=Math.min(1,(c-9.3)/1.6);packet(point(aiX,phone.x,u),point(aiY,phone.y,u)-Math.sin(u*Math.PI)*12,true);}
+if(p>=4){rect(personX+22,personY-83,15,13,ink);rect(personX+23,personY-82,13,11,'#77c89f');rect(personX+25,personY-77,3,2,'#285d4c');rect(personX+28,personY-79,2,4,'#285d4c');rect(personX+30,personY-81,2,4,'#285d4c');}
+}
+function size(){mobile=hero.clientWidth<=760;H=mobile?360:240;W=Math.max(100,Math.round(hero.clientWidth/hero.clientHeight*H));canvas.width=W;canvas.height=H;paint();}
+function sync(){button.textContent=paused?'▶ Reproduzir':'Ⅱ Pausar';button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',paused?'Reproduzir animação':'Pausar animação');}
+function tick(now){frame=0;if(paused||!visible||document.hidden){last=0;return;}if(last)time+=Math.min((now-last)/1000,.5);last=now;paint();frame=requestAnimationFrame(tick);}
+function stop(){cancelAnimationFrame(frame);frame=0;last=0;}
+function run(){if(!frame&&!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick);}
+button.addEventListener('click',()=>{paused=!paused;sync();stop();run();});
 reduced.addEventListener('change',()=>{paused=reduced.matches;if(paused)time=18;sync();stop();paint();run();});
 document.addEventListener('visibilitychange',()=>{stop();run();});
-const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;visual.dataset.paused=String(paused||!visible);stop();run();},{threshold:.04});observer.observe(host);
-visual.dataset.renderer='illustrated-2d';sync();paint();run();
-window.addEventListener('pagehide',()=>{stop();observer.disconnect();},{once:true});
+const observer=new IntersectionObserver(es=>{visible=es[0].isIntersecting;stop();run();},{threshold:.01});observer.observe(hero);
+const resize=new ResizeObserver(size);resize.observe(hero);size();sync();run();
+window.addEventListener('pagehide',()=>{stop();observer.disconnect();resize.disconnect();},{once:true});
 })();
 </script>
 <script>
